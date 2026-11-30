@@ -50,6 +50,11 @@ const nextConfig = {
         source: '/pumpkin/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
       },
+      // Historia web de clase (Digital Media Writing, NCC): Student Voices / ELI, estática en public/student-voices.
+      {
+        source: '/student-voices/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
+      },
     ];
   },
 
@@ -58,6 +63,7 @@ const nextConfig = {
     return [
       { source: '/hcb', destination: '/hcb/index.html', permanent: false },
       { source: '/pumpkin', destination: '/pumpkin/index.html', permanent: false },
+      { source: '/student-voices', destination: '/student-voices/index.html', permanent: false },
     ];
   },
 };
