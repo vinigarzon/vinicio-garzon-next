@@ -28,7 +28,7 @@ img{display:block}
 
 /* pinned scenes: each dissolves in and out */
 .ps{position:relative;height:var(--h,220vh)}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;opacity:var(--o,0);transform:scale(calc(1.04 - .04*var(--o,0)));will-change:opacity,transform}
+.stage{position:fixed;left:0;right:0;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg);opacity:var(--o,0);visibility:hidden;transform:scale(calc(1.03 - .03*var(--o,0)));will-change:opacity,transform}
 .ps[data-first] .stage{transform:none}
 
 /* hero */
@@ -103,7 +103,7 @@ img{display:block}
 .chapter p{font-size:clamp(18px,1.9vw,23px);margin:0 auto;max-width:30em;color:#efe6dc}
 
 /* testimony scenes */
-.scene .stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:center;max-width:1180px;margin:0 auto;padding:6vh max(5vw,20px)}
+.scene .stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:center;padding:6vh max(5vw,20px) 6vh max(5vw,20px);padding-inline:max(calc((100vw - 1180px)/2 + 20px),5vw,20px)}
 .scene.flip .stage{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
 .scene.flip .media{order:2}
 .media{justify-self:center;width:min(100%,calc(76vh * .8))}
@@ -127,7 +127,7 @@ blockquote{margin:0 0 18px;font:800 clamp(28px,3.4vw,46px)/1.12 Epilogue,sans-se
 .bq small{display:block;font:600 14px Epilogue,sans-serif;color:var(--butter);margin-top:4px}
 
 /* outcomes */
-.outcome .stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,70px);align-items:center;max-width:1180px;margin:0 auto;padding:6vh max(5vw,20px)}
+.outcome .stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,70px);align-items:center;padding:6vh max(5vw,20px);padding-inline:max(calc((100vw - 1180px)/2 + 20px),5vw,20px)}
 .outcome .photo{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .outcome .photo img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.1 - .1*var(--p,0)))}
 .outcome h2{font:900 clamp(38px,5vw,64px)/1 Epilogue,sans-serif;margin:0 0 18px}
@@ -151,7 +151,7 @@ blockquote{margin:0 0 18px;font:800 clamp(28px,3.4vw,46px)/1.12 Epilogue,sans-se
 .finale .stage{display:grid;place-items:center;text-align:center}
 .finale .faces img{border-color:var(--butter)}
 .finale h2{font:900 clamp(60px,11.5vw,170px)/.96 Epilogue,sans-serif;margin:24px 0 0;transform:scale(calc(.9 + .1*var(--o,0)))}
-footer{padding:6vh 20px 8vh;text-align:center;font:500 12.5px/1.6 Epilogue,sans-serif;color:rgba(245,239,231,.55)}
+footer{position:relative;z-index:50;background:var(--bg);padding:6vh 20px 8vh;text-align:center;font:500 12.5px/1.6 Epilogue,sans-serif;color:rgba(245,239,231,.55)}
 footer p{margin:0 0 4px}
 
 .progress{position:fixed;left:0;top:0;height:3px;background:var(--amber);width:0;z-index:40}
@@ -190,7 +190,7 @@ footer p{margin:0 0 4px}
 <div class="progress" id="prog"></div>
 
 <!-- HERO -->
-<section class="ps hero" data-first style="--h:170vh"><div class="stage">
+<section class="ps hero" data-first style="--h:140vh"><div class="stage">
  <img class="bg" src="photos/ncc-04-flags.jpg" alt="International students at North Central College gathered on the lawn with flags from their home countries">
  <div class="in">
   <span class="label">Student Voices · English Language Institute · North Central College</span>
@@ -203,7 +203,7 @@ footer p{margin:0 0 4px}
 </div></section>
 
 <!-- PROLOGUE -->
-<section class="ps prologue" id="story" style="--h:320vh"><div class="stage"><div class="lines">
+<section class="ps prologue" id="story" style="--h:280vh"><div class="stage"><div class="lines">
  <p class="ln" data-a="0" data-b=".3">Every year, students from around the world arrive at North Central College still learning English.</p>
  <p class="ln" data-a=".3" data-b=".58">Their first stop is the English Language Institute: the ELI.</p>
  <div class="ln" data-a=".58" data-b="1.1">This is the story of three of them.
@@ -212,21 +212,21 @@ footer p{margin:0 0 4px}
 </div></div></section>
 
 <!-- JOURNEYS = ARRIVAL -->
-<section class="ps journey" data-map="nanami" data-face="img/f-nanami.jpg" data-from="Odawara" data-flag="jp" style="--h:340vh"><div class="stage">
+<section class="ps journey" data-map="nanami" data-face="img/f-nanami.jpg" data-from="Odawara" data-flag="jp" style="--h:300vh"><div class="stage">
  <div class="map"><img src="img/map-nanami.svg" alt="Map: Odawara, Japan, to Naperville, Illinois"></div>
  <div class="jshade"></div>
  <div class="jhead"><span class="label">Chapter 1 · The journey</span><h2>Nanami Hayashi</h2><div class="from"><i class="flag jp"></i>From Odawara, Japan, to Naperville, Illinois</div></div>
  <div class="jbottom"><div class="player" data-bite="01-nanami-arrival,0,20.3" data-pos="50% 30%"></div><p>She had studied business at Nihon University. At North Central, she started in the ELI, for 10 months.</p></div>
 </div></section>
 
-<section class="ps journey" data-map="linda" data-face="img/f-linda.jpg" data-from="Parma" data-flag="it" style="--h:340vh"><div class="stage">
+<section class="ps journey" data-map="linda" data-face="img/f-linda.jpg" data-from="Parma" data-flag="it" style="--h:300vh"><div class="stage">
  <div class="map"><img src="img/map-linda.svg" alt="Map: Parma, Italy, to Naperville, Illinois"></div>
  <div class="jshade"></div>
  <div class="jhead"><span class="label">Chapter 1 · The journey</span><h2>Linda Luppi</h2><div class="from"><i class="flag it"></i>From Parma, Italy, to Naperville, Illinois</div></div>
  <div class="jbottom"><div class="player" data-bite="12-linda-why-ncc,0,29.8" data-pos="46% 30%"></div><p>She had spent a year as an exchange student in an American high school. In 2025, a campus visit with her family made her choice.</p></div>
 </div></section>
 
-<section class="ps journey" data-map="yusuke" data-face="img/f-yusuke.jpg" data-from="Japan" data-flag="jp" style="--h:340vh"><div class="stage">
+<section class="ps journey" data-map="yusuke" data-face="img/f-yusuke.jpg" data-from="Japan" data-flag="jp" style="--h:300vh"><div class="stage">
  <div class="map"><img src="img/map-yusuke.svg" alt="Map: Japan to Naperville, Illinois"></div>
  <div class="jshade"></div>
  <div class="jhead"><span class="label">Chapter 1 · The journey</span><h2>Yusuke Toyama</h2><div class="from"><i class="flag jp"></i>From Japan to Naperville, Illinois</div></div>
@@ -234,7 +234,7 @@ footer p{margin:0 0 4px}
 </div></section>
 
 <!-- MEET -->
-<section class="ps meet" style="--h:230vh"><div class="stage">
+<section class="ps meet" style="--h:190vh"><div class="stage">
  <span class="label">The starting line</span>
  <h2>Three students, one first challenge</h2>
  <p class="sub">Before their majors, before their friends, there was English.</p>
@@ -246,13 +246,13 @@ footer p{margin:0 0 4px}
 </div></section>
 
 <!-- BREAKTHROUGH -->
-<section class="ps chapter" style="--h:170vh"><div class="stage">
+<section class="ps chapter" style="--h:140vh"><div class="stage">
  <img class="bg" src="photos/ncc-12-crossing.jpg" alt="Students climb a staircase beside a blue mosaic wall">
  <div class="t"><span class="label">Chapter 2</span><h2>The breakthrough</h2><p>Little by little, class by class, until one day the words were simply there.</p></div>
  <div class="credit">Photo: North Central College</div>
 </div></section>
 
-<section class="ps scene" style="--h:240vh"><div class="stage">
+<section class="ps scene" style="--h:210vh"><div class="stage">
  <div class="media"><div class="player tall" data-bite="01-nanami-arrival,20.3,41.6" data-pos="50% 30%"></div></div>
  <div class="text"><div class="who"><img src="img/f-nanami.jpg" alt="">Nanami Hayashi<small>Japan</small></div>
   <div class="ctx">Her ELI teacher helped her, little by little.</div>
@@ -260,7 +260,7 @@ footer p{margin:0 0 4px}
   <p>The student no one could understand became someone people wanted to talk to.</p></div>
 </div></section>
 
-<section class="ps scene flip" style="--h:240vh"><div class="stage">
+<section class="ps scene flip" style="--h:210vh"><div class="stage">
  <div class="media"><div class="player tall" data-bite="03-linda-eli-classes,0,34.3" data-pos="46% 30%"></div></div>
  <div class="text"><div class="who"><img src="img/f-linda.jpg" alt="">Linda Luppi<small>Italy</small></div>
   <div class="ctx">Linda felt the same change, course by course.</div>
@@ -268,7 +268,7 @@ footer p{margin:0 0 4px}
   <p>Three ELI courses with other international students improved her English "in all different aspects."</p></div>
 </div></section>
 
-<section class="ps scene" style="--h:260vh"><div class="stage">
+<section class="ps scene" style="--h:230vh"><div class="stage">
  <div class="media"><div class="player tall" data-bite="04-yusuke-breakthrough,0,48.6" data-pos="52% 26%"></div></div>
  <div class="text"><div class="who"><img src="img/f-yusuke.jpg" alt="">Yusuke Toyama<small>Japan</small></div>
   <div class="ctx">For Yusuke, the proof came from an old video.</div>
@@ -277,7 +277,7 @@ footer p{margin:0 0 4px}
 </div></section>
 
 <!-- BELONGING -->
-<section class="ps belong" style="--h:300vh"><div class="stage">
+<section class="ps belong" style="--h:260vh"><div class="stage">
  <img class="bg on" data-a="0" src="photos/ncc-05-dance.jpg" alt="Students perform a traditional dance on campus">
  <img class="bg" data-a=".5" src="photos/ncc-01-flags-group.jpg" alt="Students carry flags across campus">
  <div class="t"><span class="label">Chapter 3</span><h2>With the words came the people</h2>
@@ -289,13 +289,13 @@ footer p{margin:0 0 4px}
 </div></section>
 
 <!-- OUTCOMES -->
-<section class="ps chapter" style="--h:170vh"><div class="stage">
+<section class="ps chapter" style="--h:140vh"><div class="stage">
  <img class="bg" src="photos/ncc-15-lawn.jpg" alt="A campus lamp post with North Central College banners">
  <div class="t"><span class="label">Chapter 4</span><h2>How they arrived. Who they became.</h2><p>Their testimonies tell the story. Their résumés prove it.</p></div>
  <div class="credit">Photo: North Central College</div>
 </div></section>
 
-<section class="ps outcome" style="--h:240vh"><div class="stage">
+<section class="ps outcome" style="--h:210vh"><div class="stage">
  <div class="photo"><img src="img/p-nanami.jpg" alt="Nanami Hayashi"></div>
  <div class="now"><h2>Nanami Hayashi</h2>
   <div class="then">When she arrived<q>My English level was so low.</q></div>
@@ -304,7 +304,7 @@ footer p{margin:0 0 4px}
   <a class="li" href="https://www.linkedin.com/in/nanami-hayashi-1036942b4/" target="_blank" rel="noopener">See her LinkedIn</a></div>
 </div></section>
 
-<section class="ps outcome" style="--h:240vh"><div class="stage">
+<section class="ps outcome" style="--h:210vh"><div class="stage">
  <div class="photo"><img src="img/p-linda.jpg" alt="Linda Luppi" style="object-position:50% 30%"></div>
  <div class="now"><h2>Linda Luppi</h2>
   <div class="then">When she arrived<q>The method of study was different from what I was used to.</q></div>
@@ -313,7 +313,7 @@ footer p{margin:0 0 4px}
   <a class="li" href="https://www.linkedin.com/in/linda-luppi/" target="_blank" rel="noopener">See her LinkedIn</a></div>
 </div></section>
 
-<section class="ps outcome" style="--h:240vh"><div class="stage">
+<section class="ps outcome" style="--h:210vh"><div class="stage">
  <div class="photo"><img src="img/p-yusuke.jpg" alt="Yusuke Toyama"></div>
  <div class="now"><h2>Yusuke Toyama</h2>
   <div class="then">When he arrived<q>I came here without any English.</q></div>
@@ -322,13 +322,13 @@ footer p{margin:0 0 4px}
   <a class="li" href="https://www.linkedin.com/in/yusuke-toyama-3a0054345/" target="_blank" rel="noopener">See his LinkedIn</a></div>
 </div></section>
 
-<section class="ps ambassadors" style="--h:180vh"><div class="stage"><div>
+<section class="ps ambassadors" style="--h:150vh"><div class="stage"><div>
  <h2>All three became International Student Ambassadors.</h2>
  <p>The students who once couldn't be understood now welcome the next ones who arrive still learning English.</p>
 </div></div></section>
 
 <!-- FINALE -->
-<section class="ps advice" style="--h:250vh"><div class="stage">
+<section class="ps advice" style="--h:220vh"><div class="stage">
  <div class="who"><img src="img/f-yusuke.jpg" alt="">Yusuke's message to the next student</div>
  <div class="player" data-bite="11-yusuke-advice,0,28.7" data-pos="52% 30%"></div>
 </div></section>
@@ -418,11 +418,13 @@ const upd=()=>{
  let want=null;
  secs.forEach(s=>{
   const r=s.getBoundingClientRect();
-  if(r.bottom<-vh||r.top>vh*2.5)return;
+  if(r.bottom<-vh||r.top>vh*2.5){const st=s.querySelector('.stage');if(st.style.visibility!=='hidden'){st.style.visibility='hidden';s.style.setProperty('--o',0)}return}
   const p=clamp(-r.top/Math.max(1,r.height-vh));
-  const fi=s.hasAttribute('data-first')?1:ease(clamp(p/.12)),fo=s.hasAttribute('data-last')?1:ease(clamp((1-p)/.12));
-  const o=(r.top>vh||r.bottom<0)?0:fi*fo;
+  const T=vh*.55;
+  const fi=s.hasAttribute('data-first')?1:ease(clamp((vh-r.top)/T)),fo=s.hasAttribute('data-last')?1:ease(clamp(r.bottom/T));
+  const o=fi*fo;
   s.style.setProperty('--p',p.toFixed(4));s.style.setProperty('--o',o.toFixed(4));
+  const st=s.querySelector('.stage');st.style.visibility=o>.002?'visible':'hidden';st.style.pointerEvents=o>.5?'auto':'none';
   if(r.top<vh*2.5)s.querySelectorAll('.player').forEach(el=>players.find(x=>x.el===el).load());
   if(s._path){const k=clamp((p-.1)/.34),e=ease(k);s._path.style.strokeDashoffset=s._len*(1-e);const pt=s._path.getPointAtLength(s._len*e);s._av.setAttribute('transform',`translate(${pt.x},${pt.y})`);s.classList.toggle('landed',k>=1)}
   s.querySelectorAll('.ln').forEach(l=>l.classList.toggle('on',p>=+l.dataset.a&&p<+l.dataset.b));
