@@ -4,175 +4,194 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Finding Their Voice · Student Voices</title>
-<meta name="description" content="Three international students at North Central College on finding their voice through the English Language Institute.">
+<meta name="description" content="How three international students found their voice at North Central College's English Language Institute.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a short documentary you scroll; cause and consequence, scene by scene.
-   IDEA: a journey — maps carry each student from home to Naperville, then their own voices carry them through NCC.
-   PICTURE: animated flight routes, the students' interview footage, large NCC photos as chapter openers.
-   COLOUR and TYPE: night ground, cream ink, amber + butter light; Epilogue + Source Serif.
-   LAYOUT: hero → before (maps) → meet the three → arrival → breakthrough → belonging → now → "So yeah, don't worry." → credits. */
+/* VOICE: a story told one scene at a time; every scroll dissolves one scene into the next.
+   IDEA: a journey with a beginning (home), a middle (the ELI) and an ending (who they became).
+   PICTURE: flight routes carrying each student's photo to Naperville, their interview footage, NCC photos.
+   COLOUR and TYPE: night ground, cream ink, amber + butter light; one amber prologue for contrast; Epilogue + Source Serif.
+   LAYOUT: hero → prologue → three journeys (arrival) → meet them → breakthrough → belonging → outcomes → don't worry → credits. */
 :root{color-scheme:dark;--bg:#0e0a0b;--ink:#f5efe7;--soft:#bfb3a9;--amber:#f0a23a;--butter:#f6d25a;--line:rgba(245,239,231,.14)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
 h1,h2,h3,button{font-family:Epilogue,system-ui,sans-serif}
-a{color:inherit;text-decoration-color:var(--amber);text-underline-offset:3px}
+a{color:inherit}
 img{display:block}
 .label{display:block;font:700 14px/1.3 Epilogue,sans-serif;color:var(--amber);margin:0 0 14px}
-.credit{font:500 11.5px/1.3 Epilogue,sans-serif;color:rgba(245,239,231,.55)}
-.flag{display:inline-block;flex:none;width:34px;height:23px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.3);vertical-align:middle}
+.credit{position:absolute;right:16px;bottom:12px;font:500 11.5px/1.3 Epilogue,sans-serif;color:rgba(245,239,231,.55);z-index:2}
+.flag{display:inline-block;flex:none;width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.3);vertical-align:middle}
 .it{background:linear-gradient(90deg,#009246 0 33.3%,#fff 33.3% 66.6%,#ce2b37 66.6%)}
-.jp{background:radial-gradient(circle,#bc002d 0 5px,#fff 5.6px)}
+.jp{background:radial-gradient(circle,#bc002d 0 4.6px,#fff 5.2px)}
+
+/* pinned scenes: each dissolves in and out */
+.ps{position:relative;height:var(--h,220vh)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;opacity:var(--o,0);transform:scale(calc(1.04 - .04*var(--o,0)));will-change:opacity,transform}
+.ps[data-first] .stage{transform:none}
 
 /* hero */
-.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 24s ease-out both}
-@keyframes drift{from{transform:scale(1.16)}to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,10,11,.2),rgba(14,10,11,.55) 50%,rgba(14,10,11,.96))}
-.hero .in{position:relative;z-index:1;padding:0 max(6vw,20px) 10vh;max-width:1100px}
-.hero h1{font-size:clamp(52px,9vw,124px);line-height:.95;font-weight:900;margin:0 0 22px;max-width:9ch}
-.dek1{font:800 clamp(22px,2.6vw,32px)/1.2 Epilogue,sans-serif;margin:0 0 8px}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1 + .12*var(--p,0)))}
+.hero .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,10,11,.15),rgba(14,10,11,.5) 50%,rgba(14,10,11,.95))}
+.hero .in{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 max(6vw,20px) 11vh;max-width:1100px}
+.hero h1{font-size:clamp(54px,9.4vw,132px);line-height:.95;font-weight:900;margin:0 0 24px;max-width:9ch}
+.dek1{font:800 clamp(24px,2.8vw,34px)/1.2 Epilogue,sans-serif;margin:0 0 8px}
 .dek2{font-size:clamp(18px,1.8vw,21px);margin:0 0 30px;color:#e9dfd5;max-width:32em}
-.start{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border:0;border-radius:28px;background:var(--butter);color:#24180a;font:800 17px Epilogue,sans-serif;cursor:pointer}
-.start:hover{background:#ffe07a}
-.start:focus-visible,.snd:focus-visible,.ctl button:focus-visible,.quiet:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.start{min-height:56px;padding:0 26px;border:0;border-radius:28px;background:var(--butter);color:#24180a;font:800 17px Epilogue,sans-serif;cursor:pointer}
 .quiet{margin-left:16px;font:600 14px Epilogue,sans-serif;color:var(--soft);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.hero .credit{position:absolute;right:16px;bottom:12px;z-index:1}
+.start:focus-visible,.quiet:focus-visible,.snd:focus-visible,.ctl button:focus-visible,.li:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
-/* journey tracker */
-.track{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:18px;padding:10px max(3vw,14px);background:rgba(14,10,11,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .5s ease}
-.track.show{transform:none}
-.who3{display:flex;gap:6px}
-.who3 span{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border-radius:20px;font:700 13px Epilogue,sans-serif;color:var(--soft);opacity:.45;transition:opacity .4s,background .4s,color .4s}
-.who3 img{width:28px;height:28px;border-radius:50%;object-fit:cover}
-.who3 span.on{opacity:1;background:rgba(246,210,90,.16);color:var(--ink)}
-.stages{display:flex;gap:4px;margin-left:auto;font:700 12.5px Epilogue,sans-serif}
-.stages span{padding:6px 10px;border-radius:14px;color:var(--soft);opacity:.5;transition:all .4s}
-.stages span.done{opacity:.9;color:var(--amber)}
-.stages span.on{opacity:1;background:var(--amber);color:#24180a}
+/* prologue (contrast) */
+.prologue .stage{background:var(--butter);color:#1d1308;display:grid;place-items:center;text-align:center}
+.lines{position:relative;width:min(1000px,90vw);height:60vh;display:grid;place-items:center}
+.ln{grid-area:1/1;margin:0;font:900 clamp(32px,5.2vw,70px)/1.08 Epilogue,sans-serif;text-wrap:balance;opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.ln.on{opacity:1;transform:none}
+.faces{display:flex;justify-content:center;gap:clamp(12px,3vw,34px);margin-top:28px}
+.faces figure{margin:0;text-align:center;font:800 16px Epilogue,sans-serif;opacity:0;transform:scale(.7);transition:opacity .6s,transform .6s}
+.ln.on .faces figure{opacity:1;transform:none}
+.ln.on .faces figure:nth-child(2){transition-delay:.15s}.ln.on .faces figure:nth-child(3){transition-delay:.3s}
+.faces img{width:clamp(84px,11vw,140px);height:clamp(84px,11vw,140px);border-radius:50%;object-fit:cover;border:5px solid #1d1308;margin:0 auto 10px}
+.faces small{display:block;font:600 13px Epilogue,sans-serif;opacity:.75}
 
-/* section openers */
-.opener{position:relative;height:150vh}
-.opener .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;text-align:center}
-.opener img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.2 - .2*var(--p,0)))}
-.opener .pin::after{content:"";position:absolute;inset:0;background:rgba(14,10,11,calc(.82 - .25*var(--p,0)))}
-.opener .t{position:relative;z-index:1;padding:0 6vw;max-width:980px;opacity:min(1,calc(var(--p,0)*2.4));transform:translateY(calc(30px - 30px*min(1,var(--p,0)*2.4)))}
-.opener h2{font:900 clamp(44px,7.4vw,100px)/1.02 Epilogue,sans-serif;margin:0 0 16px;text-shadow:0 4px 30px rgba(0,0,0,.5);text-wrap:balance}
-.opener p{font-size:clamp(18px,1.8vw,22px);margin:0 auto;max-width:30em;color:#efe6dc}
-.opener .credit{position:absolute;right:16px;bottom:12px;z-index:1}
+/* journeys */
+.map{position:absolute;inset:0}
+.map img,.map svg{position:absolute;inset:0;width:100%;height:100%}
+.route{fill:none;stroke:var(--butter);stroke-width:4;stroke-linecap:round}
+.ghost{fill:none;stroke:rgba(246,210,90,.28);stroke-width:2;stroke-dasharray:6 9}
+.mlabel{font:800 28px Epilogue,sans-serif;fill:#fff;paint-order:stroke;stroke:#0e0a0b;stroke-width:7px}
+.dest{opacity:0;transition:opacity .6s}
+.landed .dest{opacity:1}
+.avatar{filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+.jhead{position:absolute;left:max(5vw,20px);top:9vh;z-index:2;max-width:min(520px,90vw)}
+.jhead h2{font:900 clamp(40px,5.6vw,76px)/1 Epilogue,sans-serif;margin:0 0 12px}
+.from{display:flex;align-items:center;gap:12px;font:700 clamp(16px,1.5vw,19px)/1.35 Epilogue,sans-serif;color:#efe6dc}
+.jbottom{position:absolute;left:0;right:0;bottom:6vh;z-index:3;display:grid;place-items:center;padding:0 20px;opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s;pointer-events:none}
+.landed .jbottom{opacity:1;transform:none;pointer-events:auto}
+.jbottom .player{width:min(600px,86vw)}
+.jbottom p{width:min(600px,86vw);margin:12px 0 0;font-size:16.5px;color:#e9dfd5;text-align:center}
+.jshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,10,11,.65) 0%,rgba(14,10,11,0) 30%,rgba(14,10,11,0) 55%,rgba(14,10,11,.85) 100%);opacity:0;transition:opacity .8s}
+.landed .jshade{opacity:1}
 
-/* maps */
-.journey{position:relative;height:230vh}
-.journey .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.mapbox{position:absolute;inset:0;transform:scale(calc(1.1 - .1*var(--p,0)));transform-origin:50% 50%}
-.mapbox img,.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
-.mapbox img{object-fit:cover}
-.route{fill:none;stroke:var(--butter);stroke-width:3.5;stroke-linecap:round}
-.ghost{fill:none;stroke:rgba(246,210,90,.25);stroke-width:2;stroke-dasharray:6 9}
-.pin-o{fill:var(--amber)}.pin-d{fill:var(--butter)}
-.pulse{fill:none;stroke:var(--amber);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
-@keyframes pulse{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(3.2)}}
-.plane{fill:#fff;filter:drop-shadow(0 0 8px rgba(246,210,90,.9))}
-.maplabel{font:800 30px Epilogue,sans-serif;fill:#fff;paint-order:stroke;stroke:#0e0a0b;stroke-width:6px}
-.maplabel.d{opacity:0;transition:opacity .6s}
-.journey.arrived .maplabel.d{opacity:1}
-.mcard{position:absolute;left:0;right:0;margin:0 auto;bottom:6vh;width:min(560px,90vw);background:rgba(14,10,11,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:24px 26px;opacity:min(1,calc(var(--p,0)*3));transform:translateY(calc(40px - 40px*min(1,var(--p,0)*3)))}
-.mcard h2{font:900 clamp(34px,4.4vw,56px)/1.05 Epilogue,sans-serif;margin:0 0 12px}
-.from{display:flex;align-items:center;gap:12px;font:700 18px/1.3 Epilogue,sans-serif;margin:0 0 14px}
-.mcard ul{list-style:none;margin:0;padding:0;font:500 15.5px/1.45 Epilogue,sans-serif;color:#e9dfd5}
-.mcard li{padding:7px 0;border-top:1px solid var(--line)}
-
-/* trio */
-.trio{max-width:1240px;margin:0 auto;padding:16vh max(4vw,18px) 14vh}
-.trio h2{font:900 clamp(36px,5vw,64px)/1.05 Epilogue,sans-serif;margin:0 0 10px;max-width:16ch}
-.trio>p{font-size:clamp(18px,1.6vw,20px);color:#e4d9cf;margin:0 0 40px;max-width:34em}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.person{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
-.person.in{opacity:1;transform:none}
-.person:nth-child(2){transition-delay:.15s}.person:nth-child(3){transition-delay:.3s}
-.person .v{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
-.person video{width:100%;height:100%;object-fit:cover;display:block}
-.person h3{display:flex;align-items:center;gap:10px;font-size:22px;margin:16px 0 4px}
-.person .c{font:600 14px Epilogue,sans-serif;color:var(--soft);margin:0 0 12px}
-.person dl{margin:0;font-size:15.5px}
-.person dt{font:700 12.5px Epilogue,sans-serif;color:var(--amber);margin-top:10px}
-.person dd{margin:2px 0 0}
-.person .q{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font:700 17px/1.3 Epilogue,sans-serif}
-
-/* scenes */
-.scene{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:center;max-width:1180px;margin:0 auto;padding:12vh max(5vw,20px) 8vh}
-.scene.flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
-.scene.flip .media{order:2}
-.media{position:relative;justify-self:center;width:min(100%,calc(74vh * .8));aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.55);clip-path:inset(12% 12% 12% 12% round 10px);transform:translateX(-40px) rotate(-2deg);opacity:.3;transition:clip-path 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .8s}
-.scene.flip .media{transform:translateX(40px) rotate(2deg)}
-.scene.seen .media{clip-path:inset(0 0 0 0 round 10px);transform:none;opacity:1}
-.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer}
+/* players */
+.player{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.player.tall{aspect-ratio:4/5}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer}
 .cap{position:absolute;left:12px;right:12px;bottom:58px;text-align:center;pointer-events:none}
 .cap span{background:rgba(10,6,7,.82);color:#fff;font:600 clamp(14px,1.4vw,17px)/1.45 Epilogue,sans-serif;padding:3px 9px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
-.ctl button{min-width:40px;height:40px;border-radius:20px;border:0;background:rgba(255,255,255,.16);color:#fff;font:700 13px Epilogue,sans-serif;cursor:pointer;padding:0 12px}
+.ctl button{min-width:40px;height:40px;border-radius:20px;border:0;background:rgba(255,255,255,.18);color:#fff;font:700 13px Epilogue,sans-serif;cursor:pointer;padding:0 12px}
 .bar{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--butter)}
-.text>*{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
-.scene.seen .text>*{opacity:1;transform:none}
-.scene.seen .text>*:nth-child(2){transition-delay:.15s}.scene.seen .text>*:nth-child(3){transition-delay:.3s}.scene.seen .text>*:nth-child(4){transition-delay:.45s}
-.who{display:flex;align-items:center;gap:12px;font:800 clamp(20px,2vw,24px)/1.1 Epilogue,sans-serif;margin:0 0 18px}
+
+/* meet */
+.meet .stage{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4vh max(4vw,18px)}
+.meet h2{font:900 clamp(36px,5vw,64px)/1.05 Epilogue,sans-serif;margin:0 0 10px}
+.meet .sub{font-size:clamp(17px,1.6vw,20px);color:#e4d9cf;margin:0 0 34px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);width:min(1200px,100%)}
+.three .v{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+.three video{width:100%;height:100%;object-fit:cover;display:block}
+.three h3{display:flex;justify-content:center;align-items:center;gap:10px;font-size:clamp(18px,1.7vw,22px);margin:16px 0 6px}
+.three p{margin:0 auto;font-size:15.5px;line-height:1.5;color:#e4d9cf;max-width:30ch}
+.three .q{margin-top:10px;font:700 16px/1.35 Epilogue,sans-serif;color:var(--butter)}
+
+/* chapter cards */
+.chapter .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.15 - .15*var(--p,0)))}
+.chapter .stage::after{content:"";position:absolute;inset:0;background:rgba(14,10,11,.6)}
+.chapter .t{position:absolute;inset:0;z-index:1;display:grid;place-content:center;text-align:center;padding:0 6vw}
+.chapter h2{font:900 clamp(48px,8vw,112px)/1 Epilogue,sans-serif;margin:0 0 16px;text-wrap:balance}
+.chapter p{font-size:clamp(18px,1.9vw,23px);margin:0 auto;max-width:30em;color:#efe6dc}
+
+/* testimony scenes */
+.scene .stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:center;max-width:1180px;margin:0 auto;padding:6vh max(5vw,20px)}
+.scene.flip .stage{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.scene.flip .media{order:2}
+.media{justify-self:center;width:min(100%,calc(76vh * .8))}
+.who{display:flex;align-items:center;gap:14px;font:800 clamp(20px,2vw,24px)/1.1 Epilogue,sans-serif;margin:0 0 18px}
+.who img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--butter)}
 .who small{display:block;font:500 14px/1.3 Epilogue,sans-serif;color:var(--soft);margin-top:4px}
-blockquote{margin:0 0 18px;font:800 clamp(26px,3.3vw,44px)/1.14 Epilogue,sans-serif;text-wrap:balance}
+.text .ctx{font:600 clamp(15px,1.3vw,17px)/1.5 Epilogue,sans-serif;color:var(--amber);margin:0 0 12px}
+blockquote{margin:0 0 18px;font:800 clamp(28px,3.4vw,46px)/1.12 Epilogue,sans-serif;text-wrap:balance}
 .text p{margin:0;font-size:clamp(17px,1.5vw,19px);color:#e4d9cf;max-width:30em}
-.win{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.win span{font:700 13.5px/1 Epilogue,sans-serif;padding:9px 12px;border-radius:16px;background:rgba(246,210,90,.14);color:var(--butter)}
 
-/* bridges */
-.bridge{max-width:820px;margin:0 auto;padding:6vh max(5vw,20px);text-align:center;font:700 clamp(22px,2.6vw,32px)/1.3 Epilogue,sans-serif;color:var(--soft);text-wrap:balance;opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
-.bridge.in{opacity:1;transform:none}
-.bridge b{color:var(--ink)}
+/* belonging */
+.belong .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s;transform:scale(calc(1.12 - .12*var(--p,0)))}
+.belong .bg.on{opacity:1}
+.belong .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,10,11,.9),rgba(14,10,11,.55) 60%,rgba(14,10,11,.35))}
+.belong .t{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;padding:0 max(6vw,20px);max-width:900px}
+.belong h2{font:900 clamp(40px,6vw,80px)/1 Epilogue,sans-serif;margin:0 0 30px}
+.bq{display:flex;gap:16px;align-items:center;margin:0 0 22px;opacity:0;transform:translateX(-30px);transition:opacity .7s,transform .7s}
+.bq.on{opacity:1;transform:none}
+.bq img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--butter);flex:none}
+.bq q{display:block;font:800 clamp(20px,2.4vw,30px)/1.2 Epilogue,sans-serif}
+.bq small{display:block;font:600 14px Epilogue,sans-serif;color:var(--butter);margin-top:4px}
 
-/* finale */
-.finale{position:relative;min-height:120vh;display:grid;place-items:center;overflow:hidden;text-align:center}
-.finale>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32;transform:scale(calc(1.15 - .15*var(--p,0)))}
-.finale::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(14,10,11,.2),rgba(14,10,11,.92) 75%)}
-.finale .t{position:relative;z-index:1;padding:0 6vw}
-.finale .faces{display:flex;justify-content:center;gap:14px;margin-bottom:30px}
-.finale .faces img{width:72px;height:72px;border-radius:50%;object-fit:cover;outline:3px solid var(--butter)}
-.finale h2{font:900 clamp(56px,11vw,160px)/.98 Epilogue,sans-serif;margin:0;opacity:min(1,calc(var(--p,0)*2.2));transform:scale(calc(.9 + .1*min(1,var(--p,0)*2.2)))}
-.finale p{font:600 clamp(17px,1.6vw,20px) Epilogue,sans-serif;color:var(--butter);margin:22px 0 0;opacity:min(1,calc(var(--p,0)*2 - .4))}
-footer{padding:6vh max(5vw,20px) 10vh;max-width:900px;margin:0 auto;font:500 13px/1.55 Epilogue,sans-serif;color:rgba(245,239,231,.6);text-align:center}
-footer p{margin:0 0 6px}
+/* outcomes */
+.outcome .stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,70px);align-items:center;max-width:1180px;margin:0 auto;padding:6vh max(5vw,20px)}
+.outcome .photo{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.outcome .photo img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.1 - .1*var(--p,0)))}
+.outcome h2{font:900 clamp(38px,5vw,64px)/1 Epilogue,sans-serif;margin:0 0 18px}
+.then{font:600 15px/1.45 Epilogue,sans-serif;color:var(--soft);margin:0 0 6px}
+.then q{display:block;font:800 clamp(19px,1.9vw,24px)/1.25 Epilogue,sans-serif;color:#cfc3b9;margin-top:4px}
+.arrow{font:900 30px/1 Epilogue,sans-serif;color:var(--amber);margin:14px 0}
+.now ul{list-style:none;margin:0 0 20px;padding:0}
+.now li{font:700 clamp(17px,1.6vw,20px)/1.35 Epilogue,sans-serif;padding:10px 0 10px 28px;border-top:1px solid var(--line);position:relative;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.now li::before{content:"";position:absolute;left:0;top:17px;width:12px;height:12px;border-radius:50%;background:var(--butter)}
+.now li.on{opacity:1;transform:none}
+.li{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);font:700 14px Epilogue,sans-serif;text-decoration:none;color:var(--ink)}
+.li:hover{border-color:var(--butter)}
 
-.snd{position:fixed;right:16px;bottom:16px;z-index:30;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:rgba(14,10,11,.85);color:var(--ink);font:700 14px Epilogue,sans-serif;cursor:pointer}
+/* bridge + finale */
+.ambassadors .stage{background:var(--butter);color:#1d1308;display:grid;place-items:center;text-align:center;padding:0 6vw}
+.ambassadors h2{font:900 clamp(34px,5.4vw,74px)/1.08 Epilogue,sans-serif;margin:0 auto 18px;max-width:18ch;text-wrap:balance}
+.ambassadors p{font-size:clamp(18px,1.8vw,22px);max-width:32em;margin:0 auto}
+.advice .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}
+.advice .player{width:min(760px,90vw)}
+.advice .who{justify-content:center;margin:0 0 16px}
+.finale .stage{display:grid;place-items:center;text-align:center}
+.finale .faces img{border-color:var(--butter)}
+.finale h2{font:900 clamp(60px,11.5vw,170px)/.96 Epilogue,sans-serif;margin:24px 0 0;transform:scale(calc(.9 + .1*var(--o,0)))}
+footer{padding:6vh 20px 8vh;text-align:center;font:500 12.5px/1.6 Epilogue,sans-serif;color:rgba(245,239,231,.55)}
+footer p{margin:0 0 4px}
+
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--amber);width:0;z-index:40}
+.snd{position:fixed;right:16px;bottom:16px;z-index:40;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:rgba(14,10,11,.85);color:var(--ink);font:700 14px Epilogue,sans-serif;cursor:pointer}
 .snd[aria-pressed=true]{background:var(--butter);color:#24180a;border-color:var(--butter)}
 
-@media(max-width:900px){
- .stages span{padding:5px 7px;font-size:11.5px}
- .who3 span b{display:none}
-}
 @media(max-width:820px){
- .scene,.scene.flip{grid-template-columns:minmax(0,1fr);gap:22px;padding:12vh 20px 6vh;align-content:center}
- .scene.flip .media{order:0}
- .media{width:min(100%,calc(56vh * .8))}
- .three{grid-template-columns:minmax(0,1fr);gap:40px}
  .quiet{display:block;margin:14px 0 0}
- .mapbox{inset:auto;left:-10%;width:120%;top:9vh;aspect-ratio:16/9}
- .mcard{width:auto;left:14px;right:14px;bottom:5vh;padding:18px 20px}
- .maplabel{font-size:58px}
+ .map{inset:auto;left:-12%;width:124%;top:22vh;aspect-ratio:16/9}
+ .mlabel{font-size:46px}
+ .jhead{top:7vh}
+ .jhead h2{font-size:38px}
+ .jbottom{bottom:4vh}
+ .three{grid-template-columns:minmax(0,1fr);gap:18px}
+ .three .card{display:grid;grid-template-columns:42% minmax(0,1fr);gap:12px;text-align:left;align-items:center}
+ .three h3{justify-content:flex-start;margin:0 0 4px;font-size:17px}
+ .three p{font-size:14px;margin:0}
+ .three .q{font-size:14px}
+ .meet .sub{margin-bottom:20px}
+ .scene .stage,.scene.flip .stage,.outcome .stage{grid-template-columns:minmax(0,1fr);gap:18px;align-content:center;padding:8vh 20px 4vh}
+ .scene.flip .media{order:0}
+ .media{width:min(78%,calc(46vh * .8))}
+ blockquote{font-size:26px}
+ .outcome .photo{width:min(46%,200px);justify-self:start}
+ .outcome h2{font-size:34px;margin-bottom:10px}
+ .now li{font-size:16px;padding:7px 0 7px 24px}
+ .now li::before{top:13px}
 }
-@media(max-width:560px){.stages{display:none}.track{justify-content:center}}
 @media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- .hero>img{animation:none}
- .opener img,.mapbox,.finale>img{transform:none}
- .media,.text>*,.person,.bridge{transition:none}
+ .stage{transform:none}
+ .hero .bg,.chapter .bg,.belong .bg,.outcome .photo img{transform:none}
 }
 </style>
 </head>
 <body>
+<div class="progress" id="prog"></div>
 
-<header class="hero">
- <img src="photos/ncc-04-flags.jpg" alt="International students at North Central College gathered on the lawn with flags from their home countries">
+<!-- HERO -->
+<section class="ps hero" data-first style="--h:170vh"><div class="stage">
+ <img class="bg" src="photos/ncc-04-flags.jpg" alt="International students at North Central College gathered on the lawn with flags from their home countries">
  <div class="in">
   <span class="label">Student Voices · English Language Institute · North Central College</span>
   <h1>Finding their voice</h1>
@@ -181,262 +200,247 @@ footer p{margin:0 0 6px}
   <button class="start" id="start" type="button">Start the story, sound on</button><button class="quiet" id="silent" type="button">or read with captions only</button>
  </div>
  <div class="credit">Photo: North Central College</div>
-</header>
+</div></section>
 
-<nav class="track" id="track" aria-label="Story progress">
- <div class="who3"><span data-p="nanami"><img src="img/nanami.jpg" alt=""><b>Nanami</b></span><span data-p="linda"><img src="img/linda.jpg" alt=""><b>Linda</b></span><span data-p="yusuke"><img src="img/yusuke.jpg" alt=""><b>Yusuke</b></span></div>
- <div class="stages"><span data-s="before">Before</span><span data-s="arrival">Arrival</span><span data-s="breakthrough">Breakthrough</span><span data-s="belonging">Belonging</span><span data-s="now">Now</span></div>
-</nav>
+<!-- PROLOGUE -->
+<section class="ps prologue" id="story" style="--h:320vh"><div class="stage"><div class="lines">
+ <p class="ln" data-a="0" data-b=".3">Every year, students from around the world arrive at North Central College still learning English.</p>
+ <p class="ln" data-a=".3" data-b=".58">Their first stop is the English Language Institute: the ELI.</p>
+ <div class="ln" data-a=".58" data-b="1.1">This is the story of three of them.
+  <div class="faces"><figure><img src="img/f-nanami.jpg" alt="">Nanami<small>Japan</small></figure><figure><img src="img/f-linda.jpg" alt="">Linda<small>Italy</small></figure><figure><img src="img/f-yusuke.jpg" alt="">Yusuke<small>Japan</small></figure></div>
+ </div>
+</div></div></section>
 
-<main id="story">
+<!-- JOURNEYS = ARRIVAL -->
+<section class="ps journey" data-map="nanami" data-face="img/f-nanami.jpg" data-from="Odawara" data-flag="jp" style="--h:340vh"><div class="stage">
+ <div class="map"><img src="img/map-nanami.svg" alt="Map: Odawara, Japan, to Naperville, Illinois"></div>
+ <div class="jshade"></div>
+ <div class="jhead"><span class="label">Chapter 1 · The journey</span><h2>Nanami Hayashi</h2><div class="from"><i class="flag jp"></i>From Odawara, Japan, to Naperville, Illinois</div></div>
+ <div class="jbottom"><div class="player" data-bite="01-nanami-arrival,0,20.3" data-pos="50% 30%"></div><p>She had studied business at Nihon University. At North Central, she started in the ELI, for 10 months.</p></div>
+</div></section>
 
- <section class="opener" data-stage="before"><div class="pin"><img src="photos/ncc-01-flags-group.jpg" alt="Students carry flags across campus, a Japanese flag at the front"><div class="t"><span class="label">Before North Central</span><h2>Every journey starts somewhere else</h2><p>Each year, international students begin at North Central College in its English Language Institute, the ELI. These are three of them: Nanami, Linda and Yusuke.</p></div><div class="credit">Photo: North Central College</div></div></section>
+<section class="ps journey" data-map="linda" data-face="img/f-linda.jpg" data-from="Parma" data-flag="it" style="--h:340vh"><div class="stage">
+ <div class="map"><img src="img/map-linda.svg" alt="Map: Parma, Italy, to Naperville, Illinois"></div>
+ <div class="jshade"></div>
+ <div class="jhead"><span class="label">Chapter 1 · The journey</span><h2>Linda Luppi</h2><div class="from"><i class="flag it"></i>From Parma, Italy, to Naperville, Illinois</div></div>
+ <div class="jbottom"><div class="player" data-bite="12-linda-why-ncc,0,29.8" data-pos="46% 30%"></div><p>She had spent a year as an exchange student in an American high school. In 2025, a campus visit with her family made her choice.</p></div>
+</div></section>
 
- <section class="journey" data-stage="before" data-person="nanami" data-map="japan">
-  <div class="pin"><div class="mapbox"><img src="img/map-japan.svg" alt="Map of a route from Japan across the Pacific to Naperville, Illinois"></div>
-  <div class="mcard"><span class="label">1 of 3</span><h2>Nanami Hayashi</h2><div class="from"><i class="flag jp"></i>From Japan to Naperville, Illinois</div><ul><li>Came to North Central College three years ago</li><li>Started with 10 months in the ELI</li></ul></div></div>
- </section>
+<section class="ps journey" data-map="yusuke" data-face="img/f-yusuke.jpg" data-from="Japan" data-flag="jp" style="--h:340vh"><div class="stage">
+ <div class="map"><img src="img/map-yusuke.svg" alt="Map: Japan to Naperville, Illinois"></div>
+ <div class="jshade"></div>
+ <div class="jhead"><span class="label">Chapter 1 · The journey</span><h2>Yusuke Toyama</h2><div class="from"><i class="flag jp"></i>From Japan to Naperville, Illinois</div></div>
+ <div class="jbottom"><div class="player" data-bite="02-yusuke-no-english,0,15.8" data-pos="52% 28%"></div><p>He had studied chemistry before. He arrived with no English at all, and spent a full year in the ELI.</p></div>
+</div></section>
 
- <section class="journey right" data-stage="before" data-person="linda" data-map="italy">
-  <div class="pin"><div class="mapbox"><img src="img/map-italy.svg" alt="Map of a route from Italy across the Atlantic to Naperville, Illinois"></div>
-  <div class="mcard"><span class="label">2 of 3</span><h2>Linda Luppi</h2><div class="from"><i class="flag it"></i>From Italy to Naperville, Illinois</div><ul><li>Chose North Central on a campus visit with her family</li><li>Started her first semester in the ELI</li></ul></div></div>
- </section>
+<!-- MEET -->
+<section class="ps meet" style="--h:230vh"><div class="stage">
+ <span class="label">The starting line</span>
+ <h2>Three students, one first challenge</h2>
+ <p class="sub">Before their majors, before their friends, there was English.</p>
+ <div class="three">
+  <div class="card"><div class="v"><video muted playsinline loop preload="none" data-loop="00-nanami-intro,0,23.3" poster="img/poster-00-nanami-intro.jpg"></video></div><div><h3><i class="flag jp"></i>Nanami Hayashi</h3><p>10 months in the ELI, then business classes</p><div class="q">"My English level was so low."</div></div></div>
+  <div class="card"><div class="v"><video muted playsinline loop preload="none" data-loop="00-linda-intro,0,17.1" poster="img/poster-00-linda-intro.jpg"></video></div><div><h3><i class="flag it"></i>Linda Luppi</h3><p>Three ELI courses in her first semester</p><div class="q">"The method of study was different."</div></div></div>
+  <div class="card"><div class="v"><video muted playsinline loop preload="none" data-loop="08-yusuke-now,0,12.6" poster="img/poster-08-yusuke-now.jpg"></video></div><div><h3><i class="flag jp"></i>Yusuke Toyama</h3><p>One full year in the ELI before college classes</p><div class="q">"I came here without any English."</div></div></div>
+ </div>
+</div></section>
 
- <section class="journey" data-stage="before" data-person="yusuke" data-map="japan">
-  <div class="pin"><div class="mapbox"><img src="img/map-japan.svg" alt="Map of a route from Japan across the Pacific to Naperville, Illinois"></div>
-  <div class="mcard"><span class="label">3 of 3</span><h2>Yusuke Toyama</h2><div class="from"><i class="flag jp"></i>From Japan to Naperville, Illinois</div><ul><li>Arrived, in his words, "without any English"</li><li>Spent one year in the ELI before college classes</li></ul></div></div>
- </section>
+<!-- BREAKTHROUGH -->
+<section class="ps chapter" style="--h:170vh"><div class="stage">
+ <img class="bg" src="photos/ncc-12-crossing.jpg" alt="Students climb a staircase beside a blue mosaic wall">
+ <div class="t"><span class="label">Chapter 2</span><h2>The breakthrough</h2><p>Little by little, class by class, until one day the words were simply there.</p></div>
+ <div class="credit">Photo: North Central College</div>
+</div></section>
 
- <section class="trio" data-stage="before">
-  <span class="label">Meet them</span>
-  <h2>Three students, one starting line</h2>
-  <p>Different countries, different reasons, the same first challenge: English.</p>
-  <div class="three">
-   <div class="person" data-loop="00-nanami-intro,0,23.3"><div class="v"><video muted playsinline loop preload="none" poster="img/poster-00-nanami-intro.jpg"></video></div>
-    <h3><i class="flag jp"></i>Nanami Hayashi</h3><div class="c">Japan</div>
-    <dl><dt>ELI</dt><dd>10 months of English classes</dd><dt>Then</dt><dd>Marketing classes and a student job on campus</dd></dl>
-    <div class="q">"My English level was so low."</div></div>
-   <div class="person" data-loop="00-linda-intro,0,17.1"><div class="v"><video muted playsinline loop preload="none" poster="img/poster-00-linda-intro.jpg"></video></div>
-    <h3><i class="flag it"></i>Linda Luppi</h3><div class="c">Italy</div>
-    <dl><dt>ELI</dt><dd>Three English courses in her first semester</dd><dt>Studies</dt><dd>Marketing and organizational communication</dd></dl>
-    <div class="q">"The method of study was different from what I was used to."</div></div>
-   <div class="person" data-loop="08-yusuke-now,0,12.6"><div class="v"><video muted playsinline loop preload="none" poster="img/poster-08-yusuke-now.jpg"></video></div>
-    <h3><i class="flag jp"></i>Yusuke Toyama</h3><div class="c">Japan</div>
-    <dl><dt>ELI</dt><dd>One year before college classes</dd><dt>Studies</dt><dd>Marketing</dd></dl>
-    <div class="q">"I came here without any English."</div></div>
-  </div>
- </section>
-
- <!-- ACT 1 -->
- <section class="opener" data-stage="arrival"><div class="pin"><img src="photos/ncc-16-walker.jpg" alt="A student with a backpack walks along a campus path"><div class="t"><span class="label">Act 1 · Arrival</span><h2>Day one, in a new language</h2><p>The first barrier was not homework. It was being understood.</p></div><div class="credit">Photo: North Central College</div></div></section>
-
- <section class="scene flip" data-stage="arrival" data-person="nanami" data-bite="01-nanami-arrival,0,20.3"><div class="media"></div><div class="text">
-  <div class="who"><i class="flag jp"></i><div>Nanami Hayashi<small>Japan</small></div></div>
-  <blockquote>"When I came here, my English level was so low."</blockquote>
-  <p>She tried to start conversations. Other students couldn't follow her.</p>
- </div></section>
- <p class="bridge">Linda had prepared for this moment months earlier, <b>on a visit to campus with her family.</b></p>
- <section class="scene" data-stage="arrival" data-person="linda" data-bite="12-linda-why-ncc,0,29.8"><div class="media"></div><div class="text">
-  <div class="who"><i class="flag it"></i><div>Linda Luppi<small>Italy</small></div></div>
-  <blockquote>"We had lunch with the two girls that were international as well."</blockquote>
-  <p>Students who had made the same move told her what life here was like.</p>
- </div></section>
- <p class="bridge">Yusuke's starting point was the hardest: <b>no English at all.</b></p>
- <section class="scene flip" data-stage="arrival" data-person="yusuke" data-bite="02-yusuke-no-english,0,15.8"><div class="media"></div><div class="text">
-  <div class="who"><i class="flag jp"></i><div>Yusuke Toyama<small>Japan</small></div></div>
-  <blockquote>"I came here without any English."</blockquote>
-  <p>Straight into college classes, he says, he would not have understood anything. The ELI gave him a year to get ready.</p>
- </div></section>
-
- <!-- ACT 2 -->
- <section class="opener" data-stage="breakthrough"><div class="pin"><img src="photos/ncc-12-crossing.jpg" alt="Students climb a staircase beside a blue mosaic wall"><div class="t"><span class="label">Act 2 · Breakthrough</span><h2>Then the ELI started to work</h2><p>Little by little, class by class, until one day the words were simply there.</p></div><div class="credit">Photo: North Central College</div></div></section>
-
- <section class="scene" data-stage="breakthrough" data-person="nanami" data-bite="01-nanami-arrival,20.3,41.6"><div class="media"></div><div class="text">
-  <div class="who"><i class="flag jp"></i><div>Nanami Hayashi<small>Japan</small></div></div>
+<section class="ps scene" style="--h:240vh"><div class="stage">
+ <div class="media"><div class="player tall" data-bite="01-nanami-arrival,20.3,41.6" data-pos="50% 30%"></div></div>
+ <div class="text"><div class="who"><img src="img/f-nanami.jpg" alt="">Nanami Hayashi<small>Japan</small></div>
+  <div class="ctx">Her ELI teacher helped her, little by little.</div>
   <blockquote>"Now I could speak English … with confidence."</blockquote>
-  <p>Her ELI teachers, she says, made the difference.</p>
- </div></section>
- <p class="bridge">Linda felt the same change, <b>course by course.</b></p>
- <section class="scene flip" data-stage="breakthrough" data-person="linda" data-bite="03-linda-eli-classes,0,34.3"><div class="media"></div><div class="text">
-  <div class="who"><i class="flag it"></i><div>Linda Luppi<small>Italy</small></div></div>
+  <p>The student no one could understand became someone people wanted to talk to.</p></div>
+</div></section>
+
+<section class="ps scene flip" style="--h:240vh"><div class="stage">
+ <div class="media"><div class="player tall" data-bite="03-linda-eli-classes,0,34.3" data-pos="46% 30%"></div></div>
+ <div class="text"><div class="who"><img src="img/f-linda.jpg" alt="">Linda Luppi<small>Italy</small></div>
+  <div class="ctx">Linda felt the same change, course by course.</div>
   <blockquote>"Listening and speaking, writing and grammar."</blockquote>
-  <p>Three ELI courses, side by side with other international students, improved her English "in all different aspects."</p>
- </div></section>
- <p class="bridge">For Yusuke, the proof arrived <b>in an old video.</b></p>
- <section class="scene" data-stage="breakthrough" data-person="yusuke" data-bite="04-yusuke-breakthrough,0,18.6"><div class="media"></div><div class="text">
-  <div class="who"><i class="flag jp"></i><div>Yusuke Toyama<small>Japan</small></div></div>
-  <blockquote>"I used to use a translator to communicate with my friend."</blockquote>
-  <p>That was his first semester.</p>
- </div></section>
- <section class="scene flip" data-stage="breakthrough" data-person="yusuke" data-bite="04-yusuke-breakthrough,18.6,48.6"><div class="media"></div><div class="text">
-  <div class="who"><i class="flag jp"></i><div>Yusuke Toyama<small>Japan</small></div></div>
+  <p>Three ELI courses with other international students improved her English "in all different aspects."</p></div>
+</div></section>
+
+<section class="ps scene" style="--h:260vh"><div class="stage">
+ <div class="media"><div class="player tall" data-bite="04-yusuke-breakthrough,0,48.6" data-pos="52% 26%"></div></div>
+ <div class="text"><div class="who"><img src="img/f-yusuke.jpg" alt="">Yusuke Toyama<small>Japan</small></div>
+  <div class="ctx">For Yusuke, the proof came from an old video.</div>
   <blockquote>"Now, when I'm with those friends, I love talking a lot."</blockquote>
-  <p>In the video, he sat with his friends and said nothing. Three semesters later, he couldn't stop talking.</p>
- </div></section>
+  <p>In his first semester he used a translator to talk with his friends. Three semesters later, they watched a video of the day they met. He hadn't said a word.</p></div>
+</div></section>
 
- <!-- ACT 3 -->
- <section class="opener" data-stage="belonging"><div class="pin"><img src="photos/ncc-05-dance.jpg" alt="Students in red costumes perform a traditional dance on campus"><div class="t"><span class="label">Act 3 · Belonging</span><h2>With the words came the people</h2><p>Confidence grew outside the classroom: friends, a team, a dorm that felt like home.</p></div><div class="credit">Photo: North Central College</div></div></section>
+<!-- BELONGING -->
+<section class="ps belong" style="--h:300vh"><div class="stage">
+ <img class="bg on" data-a="0" src="photos/ncc-05-dance.jpg" alt="Students perform a traditional dance on campus">
+ <img class="bg" data-a=".5" src="photos/ncc-01-flags-group.jpg" alt="Students carry flags across campus">
+ <div class="t"><span class="label">Chapter 3</span><h2>With the words came the people</h2>
+  <div class="bq" data-a=".12"><img src="img/f-nanami.jpg" alt=""><div><q>It was so fun to interact with so many people from other countries.</q><small>Nanami · friends from everywhere</small></div></div>
+  <div class="bq" data-a=".38"><img src="img/f-linda.jpg" alt=""><div><q>All the girls really helped me to feel more included.</q><small>Linda · cross-country and track team</small></div></div>
+  <div class="bq" data-a=".62"><img src="img/f-yusuke.jpg" alt=""><div><q>It's kind of like family.</q><small>Yusuke · life in the dorm</small></div></div>
+ </div>
+ <div class="credit">Photos: North Central College</div>
+</div></section>
 
- <section class="scene flip" data-stage="belonging" data-person="nanami" data-bite="07-nanami-friends,0,14.3"><div class="media"></div><div class="text">
-  <div class="who"><i class="flag jp"></i><div>Nanami Hayashi<small>Japan</small></div></div>
-  <blockquote>"It was so fun to interact with so many people from other countries."</blockquote>
-  <p>Now she could share her own story, and hear theirs.</p>
- </div></section>
- <p class="bridge">Linda found her people <b>on the cross-country and track team.</b></p>
- <section class="scene" data-stage="belonging" data-person="linda" data-bite="05-linda-team,19.1,48.1"><div class="media"></div><div class="text">
-  <div class="who"><i class="flag it"></i><div>Linda Luppi<small>Italy</small></div></div>
-  <blockquote>"All the girls really helped me to feel more included."</blockquote>
-  <p>Balancing school and sport was hard at first. Her coach and teammates helped her make it work.</p>
- </div></section>
- <p class="bridge">Yusuke found his <b>in the dorm.</b></p>
- <section class="scene flip" data-stage="belonging" data-person="yusuke" data-bite="06-yusuke-dorm,18.0,37.0"><div class="media"></div><div class="text">
-  <div class="who"><i class="flag jp"></i><div>Yusuke Toyama<small>Japan</small></div></div>
-  <blockquote>"It's kind of like family."</blockquote>
-  <p>International and domestic students, living side by side and helping each other.</p>
- </div></section>
+<!-- OUTCOMES -->
+<section class="ps chapter" style="--h:170vh"><div class="stage">
+ <img class="bg" src="photos/ncc-15-lawn.jpg" alt="A campus lamp post with North Central College banners">
+ <div class="t"><span class="label">Chapter 4</span><h2>How they arrived. Who they became.</h2><p>Their testimonies tell the story. Their résumés prove it.</p></div>
+ <div class="credit">Photo: North Central College</div>
+</div></section>
 
- <!-- ACT 4 -->
- <section class="opener" data-stage="now"><div class="pin"><img src="photos/ncc-15-lawn.jpg" alt="A campus lamp post with North Central College banners"><div class="t"><span class="label">Act 4 · Now</span><h2>Where the ELI led them</h2><p>The students who once struggled to be understood.</p></div><div class="credit">Photo: North Central College</div></div></section>
+<section class="ps outcome" style="--h:240vh"><div class="stage">
+ <div class="photo"><img src="img/p-nanami.jpg" alt="Nanami Hayashi"></div>
+ <div class="now"><h2>Nanami Hayashi</h2>
+  <div class="then">When she arrived<q>My English level was so low.</q></div>
+  <div class="arrow">↓</div>
+  <ul><li data-a=".12">English as a Second Language tutor at North Central</li><li data-a=".2">International Student Ambassador</li><li data-a=".28">Graduated in business, 2025</li><li data-a=".36">Flight attendant, Japan Airlines</li></ul>
+  <a class="li" href="https://www.linkedin.com/in/nanami-hayashi-1036942b4/" target="_blank" rel="noopener">See her LinkedIn</a></div>
+</div></section>
 
- <section class="scene" data-stage="now" data-person="nanami" data-bite="09-nanami-now,0,12.2"><div class="media"></div><div class="text">
-  <div class="who"><i class="flag jp"></i><div>Nanami Hayashi<small>Japan</small></div></div>
-  <blockquote>"I just started working … as a flight attendant."</blockquote>
-  <p>The student no one could understand now works in English every day.</p>
-  <div class="win"><span>Graduated</span><span>Flight attendant, Japan Airlines</span></div>
- </div></section>
- <section class="scene flip" data-stage="now" data-person="linda" data-bite="10-linda-tip,0,33.6"><div class="media"></div><div class="text">
-  <div class="who"><i class="flag it"></i><div>Linda Luppi<small>Italy</small></div></div>
-  <blockquote>"Studying with someone else."</blockquote>
-  <p>In her first year, she has found a way to make it all work, and she knows where to find help.</p>
-  <div class="win"><span>First year</span><span>Marketing and organizational communication</span><span>Cross-country and track</span></div>
- </div></section>
- <section class="scene" data-stage="now" data-person="yusuke" data-bite="08-yusuke-now,11.6,32.3"><div class="media"></div><div class="text">
-  <div class="who"><i class="flag jp"></i><div>Yusuke Toyama<small>Japan</small></div></div>
-  <blockquote>Marketing chair. Publicist. Student representative.</blockquote>
-  <p>The student who needed a translation app now speaks for other students.</p>
-  <div class="win"><span>Junior, marketing</span><span>International Club</span><span>Latin American Business Association</span><span>Student Governing Association</span></div>
- </div></section>
- <p class="bridge">His message for the next student who arrives <b>still learning English:</b></p>
- <section class="scene flip" data-stage="now" data-person="yusuke" data-bite="11-yusuke-advice,0,28.7"><div class="media"></div><div class="text">
-  <div class="who"><i class="flag jp"></i><div>Yusuke Toyama<small>Japan</small></div></div>
-  <blockquote>"If you are nervous, remember…"</blockquote>
-  <p>Others had the exact same struggles, and they got through them.</p>
- </div></section>
+<section class="ps outcome" style="--h:240vh"><div class="stage">
+ <div class="photo"><img src="img/p-linda.jpg" alt="Linda Luppi" style="object-position:50% 30%"></div>
+ <div class="now"><h2>Linda Luppi</h2>
+  <div class="then">When she arrived<q>The method of study was different from what I was used to.</q></div>
+  <div class="arrow">↓</div>
+  <ul><li data-a=".12">Sophomore in business, management and marketing</li><li data-a=".2">International Student Ambassador</li><li data-a=".28">Cross-country and track and field athlete</li></ul>
+  <a class="li" href="https://www.linkedin.com/in/linda-luppi/" target="_blank" rel="noopener">See her LinkedIn</a></div>
+</div></section>
 
- <section class="finale" id="finale" data-stage="now">
-  <img src="photos/ncc-04-flags.jpg" alt="">
-  <div class="t">
-   <div class="faces"><img src="img/nanami.jpg" alt="Nanami"><img src="img/linda.jpg" alt="Linda"><img src="img/yusuke.jpg" alt="Yusuke"></div>
-   <h2>"So yeah, don't worry."</h2>
-   <p>Nanami Hayashi · Linda Luppi · Yusuke Toyama</p>
-  </div>
- </section>
-</main>
+<section class="ps outcome" style="--h:240vh"><div class="stage">
+ <div class="photo"><img src="img/p-yusuke.jpg" alt="Yusuke Toyama"></div>
+ <div class="now"><h2>Yusuke Toyama</h2>
+  <div class="then">When he arrived<q>I came here without any English.</q></div>
+  <div class="arrow">↓</div>
+  <ul><li data-a=".12">International student representative, Student Governing Association</li><li data-a=".2">Publicist, Latin American Business Society</li><li data-a=".28">Orientation leader and International Student Ambassador</li><li data-a=".36">Marketing major, International Club</li></ul>
+  <a class="li" href="https://www.linkedin.com/in/yusuke-toyama-3a0054345/" target="_blank" rel="noopener">See his LinkedIn</a></div>
+</div></section>
+
+<section class="ps ambassadors" style="--h:180vh"><div class="stage"><div>
+ <h2>All three became International Student Ambassadors.</h2>
+ <p>The students who once couldn't be understood now welcome the next ones who arrive still learning English.</p>
+</div></div></section>
+
+<!-- FINALE -->
+<section class="ps advice" style="--h:250vh"><div class="stage">
+ <div class="who"><img src="img/f-yusuke.jpg" alt="">Yusuke's message to the next student</div>
+ <div class="player" data-bite="11-yusuke-advice,0,28.7" data-pos="52% 30%"></div>
+</div></section>
+
+<section class="ps finale" data-last style="--h:150vh"><div class="stage"><div>
+ <div class="faces"><figure><img src="img/f-nanami.jpg" alt="Nanami"></figure><figure><img src="img/f-linda.jpg" alt="Linda"></figure><figure><img src="img/f-yusuke.jpg" alt="Yusuke"></figure></div>
+ <h2>"So yeah, don't worry."</h2>
+</div></div></section>
 
 <footer>
- <p>Reporting, interviews, video and design by Marco Garzon · Digital Media Writing, North Central College.</p>
- <p>Campus photos: North Central College, used for this class project. Maps: Natural Earth. Captions lightly cleaned for readability.</p>
+ <p>Reporting, interviews, video and design by Marco Garzon · Digital Media Writing, North Central College</p>
+ <p>Campus photos: North Central College (class use) · Portraits courtesy of the students · Career details from the students' LinkedIn profiles · Maps: Natural Earth</p>
 </footer>
 
 <button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button>
 
 <script>
 {
-const MAPS={"japan": {"route": "M240,460L284,411L333,364L359,341L387,320L417,299L448,280L481,262L516,245L553,230L592,217L634,206L677,197L722,191L769,187L816,186L864,188L910,192L956,199L1000,208L1042,220L1082,233L1119,248L1155,265L1189,283L1221,303L1252,324L1281,345L1308,368L1360,415", "o": [240, 460.3], "d": [1360, 415.5]}, "italy": {"route": "M1360,400L1299,363L1235,331L1168,302L1098,277L1062,267L1025,258L987,250L949,244L911,239L872,236L833,234L794,234L755,235L716,238L678,242L640,248L602,255L565,264L529,274L494,285L425,312L360,342L298,376L240,413", "o": [1360, 400.2], "d": [240, 413.8]}};
+const ROUTES={"nanami": {"route": "M240,466L284,416L333,368L359,346L386,324L416,303L446,283L479,264L513,247L549,231L587,217L627,205L669,196L713,188L758,183L804,181L850,181L897,184L942,190L986,198L1029,208L1070,220L1109,235L1146,251L1181,268L1215,287L1247,307L1277,329L1306,351L1360,397", "o": [240, 466.4], "d": [1360, 398]}, "yusuke": {"route": "M240,460L284,411L333,364L359,341L387,320L417,299L448,280L481,262L516,245L553,230L592,217L634,206L677,197L722,191L769,187L816,186L864,188L910,192L956,199L1000,208L1042,220L1082,233L1119,248L1155,265L1189,283L1221,303L1252,324L1281,345L1308,368L1360,415", "o": [240, 460.3], "d": [1360, 415.5]}, "linda": {"route": "M1360,375L1297,341L1232,310L1163,283L1091,262L1055,252L1017,245L979,238L941,233L902,230L863,228L824,227L785,228L746,231L708,235L670,240L632,247L595,255L559,265L489,288L422,315L358,346L297,381L240,419", "o": [1360, 375.3], "d": [240, 419.1]}};
 const cues={"01-nanami-arrival":[[0.1,4.22,"So when I came here, my English level was so low."],[4.51,8.16,"So there was a moment, even though I tried to have a"],[8.16,10.05,"conversation with students,"],[11.17,15.07,"they couldn't understand what I said, so it was so hard"],[15.07,19.25,"to have a conversation. But when I started learning English"],[19.25,20.52,"in the ELI course,"],[20.61,26.71,"the teacher was so helpful for me, so I was learning"],[26.71,33.99,"little by little, and now I can speak English with confidence."],[34.56,38.9,"Yes, I could have a conversation with so many people,"],[38.9,41.28,"and it makes me so happy too."]],"02-yusuke-no-english":[[0.05,4.41,"I would say because I had the time to get ready to study"],[4.41,8.55,"in undergrad classes, because I came here without any"],[8.55,12.68,"English. So if I went straight into undergrad at that"],[12.68,15.56,"time, I couldn't understand anything,"],[15.97,20.42,"and I was going to fail or whatever. But since I had"],[20.42,25.13,"one year of ELI, I could study English for one year and"],[25.13,29.75,"get ready for undergrad classes. So I would say that's"],[29.75,32.75,"the best part of my ELI experience."]],"03-linda-eli-classes":[[0.01,3.89,"I started with the ELI classes. They were all English"],[3.89,8.36,"courses. I had three English courses: listening and speaking,"],[8.36,9.9,"writing, and grammar."],[11.66,16.23,"We had to take these courses, me and other international"],[16.23,19.82,"students. All these courses really helped me"],[20.11,23.91,"to improve my English in all different aspects,"],[23.91,27.79,"and the teachers were really good at helping us,"],[28.3,34.1,"trying our best to learn as much as possible from a new language."]],"04-yusuke-breakthrough":[[0.04,4.44,"I think it was when I was just hanging out with my friends,"],[4.44,7.34,"because when I came here I had friends,"],[7.34,11.44,"but I couldn't understand what they were talking about."],[11.98,16.23,"So I used a translator to communicate with my friends"],[16.23,19.6,"in my first semester, which is very crazy."],[19.6,22.89,"But I think it was three semesters later,"],[22.89,26.1,"I was hanging out with the same friends,"],[26.1,30.35,"and we were watching a video from the very first time"],[30.35,31.47,"we all met up."],[31.56,35.8,"In the video, I'm just sitting there with them,"],[35.8,40.75,"but I didn't say anything. But now, when I'm with those"],[40.75,44.27,"friends, I love talking a lot. So yeah,"],[44.27,48.5,"that's when I felt I improved my English a lot."]],"05-linda-team":[[0.08,6.77,"One of my favorite parts of life here at North Central College is"],[7.69,11.63,"the cross-country and track and field team."],[11.63,16.03,"In fact, I started training with them in August,"],[16.03,18.96,"as soon as I moved into college."],[19.18,24.68,"The team is really nice. All the girls really helped"],[24.68,26.9,"me feel more included"],[27.21,31.28,"in the team. Also, my coach has always been really nice"],[31.28,35.57,"to me. At the beginning, I could say it was hard balancing"],[35.57,38.61,"school and sport, but with time, and with"],[38.99,44.0,"the help of my coach and my teammates,"],[44.0,47.95,"I found a way to make it work."]],"06-yusuke-dorm":[[0.11,4.12,"My favorite part of my campus life is,"],[4.12,9.61,"I would say, dorm life, because dorm culture is very"],[9.61,15.41,"American. Not everyone, but a lot of people live in the"],[15.41,19.0,"dorms, and we even get a roommate."],[19.0,22.67,"In my dorm there are a lot of international students"],[22.67,26.34,"and a lot of domestic students. So we live together,"],[26.34,28.1,"it's kind of like family,"],[28.15,31.1,"and we help each other whenever we're in trouble."],[31.1,34.54,"Someone's going to help me, and I go help them sometimes."],[34.54,36.41,"So that's what I like about it."]],"07-nanami-friends":[[0.1,4.82,"It was so fun to interact with so many people from other"],[4.82,9.37,"countries, because I could learn about other cultures,"],[9.37,12.74,"and we could also share our experiences."],[12.74,14.09,"It was very fun."]],"08-yusuke-now":[[0.04,4.19,"My name is Yusuke. I major in marketing here."],[4.19,9.07,"Before I majored in marketing, I was studying English"],[9.07,12.67,"in ELI, the English Language Institute."],[12.67,17.65,"Now I'm a junior, with one and a half more years here."],[17.65,22.72,"I'm also the marketing chair of the International Club,"],[22.72,28.06,"the publicist for the Latin American Business Association,"],[28.06,32.21,"and the international student representative in the Student Governing Association."]],"09-nanami-now":[[0.05,4.7,"And now, I graduated last year, and I just started working"],[4.7,7.82,"for a Japanese company, Japan Airlines,"],[7.82,11.91,"as a flight attendant. And I'm so excited about it."]],"10-linda-tip":[[0.03,3.97,"One strategy I use to make classes easier is,"],[3.97,7.3,"of course, studying with someone else,"],[7.3,12.64,"because when I moved into college I immediately found out how"],[12.74,17.34,"the method of study was different from what I was used"],[17.34,20.58,"to. So studying with friends and other"],[20.93,24.04,"classmates always helps you try your best."],[24.04,27.14,"And also, professors here are really nice,"],[27.14,30.99,"and you can go to their office hours if you need any"],[30.99,33.58,"help with your classes or homework."]],"11-yusuke-advice":[[0.08,4.87,"In the end, if you are nervous, remember there are so"],[4.87,10.29,"many international students who had the exact same struggles"],[10.29,11.73,"and experiences."],[11.88,16.25,"We experienced a lot of things that were embarrassing"],[16.25,19.63,"and not good, but everyone overcame them,"],[19.63,23.75,"and everyone is living their life. So don't worry."],[23.75,28.62,"That's what I want to tell everyone who watches this video."]],"00-linda-intro":[[0.04,4.39,"Hello, I'm Linda Luppi. I'm an international student here at"],[4.39,6.16,"North Central College,"],[6.57,10.28,"from Italy. I'm a freshman, and my"],[10.86,14.86,"majors here at North Central College are marketing and"],[14.86,17.01,"organizational communication."]],"00-nanami-intro":[[0.08,4.99,"Hi, I'm Nanami. I'm from Japan, and I came to North Central"],[4.99,9.81,"College three years ago. I took ELI classes for 10 months,"],[9.81,14.13,"and after I finished ELI, I joined the undergraduate"],[14.13,18.46,"program and took marketing classes. I also worked on"],[18.46,23.28,"campus as a student worker in the global education office."]],"12-linda-why-ncc":[[0.04,4.74,"Why I chose North Central College: I think I chose it"],[4.74,8.9,"when I first visited the school with my family."],[8.9,13.95,"We visited in February, while I was doing my application."],[13.95,18.83,"During the campus tour, we had lunch with two girls who"],[18.83,22.46,"were international as well, and they were"],[22.6,28.19,"so nice to me. They explained how life was for international"],[28.19,31.83,"students here at North Central College."],[31.83,37.14,"I was also really happy that faculty and staff were super"],[37.14,41.15,"nice and really helpful from the beginning,"],[41.38,45.03,"with the international community as well."],[45.03,48.68,"I also love the campus. It's really nice,"],[48.68,52.69,"and it's so close to a big city like Chicago."]]};
-const POS={nanami:'50% 28%',linda:'46% 30%',yusuke:'52% 26%'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
 let sound=false;
 const sndBtn=document.getElementById('snd');
-const setSound=on=>{sound=on;sndBtn.setAttribute('aria-pressed',String(on));sndBtn.textContent=on?'Sound on':'Sound off';document.querySelectorAll('.media video').forEach(v=>v.muted=!on)};
+const players=[];
+const setSound=on=>{sound=on;sndBtn.setAttribute('aria-pressed',String(on));sndBtn.textContent=on?'Sound on':'Sound off';players.forEach(p=>p.v.muted=!on)};
 
-/* route overlays */
+/* flags drawn in SVG */
+const flagSVG=(t,x,y)=>{
+ const fx=x,fy=y-74,w=66,h=44;let body='';
+ if(t==='jp')body=`<rect x="${fx}" y="${fy}" width="${w}" height="${h}" fill="#fff"/><circle cx="${fx+w/2}" cy="${fy+h/2}" r="13" fill="#bc002d"/>`;
+ else if(t==='it')body=`<rect x="${fx}" y="${fy}" width="${w/3}" height="${h}" fill="#009246"/><rect x="${fx+w/3}" y="${fy}" width="${w/3}" height="${h}" fill="#fff"/><rect x="${fx+2*w/3}" y="${fy}" width="${w/3}" height="${h}" fill="#ce2b37"/>`;
+ else{body=`<rect x="${fx}" y="${fy}" width="${w}" height="${h}" fill="#fff"/>`;for(let i=0;i<7;i++)body+=`<rect x="${fx}" y="${fy+i*h/6.5}" width="${w}" height="${h/13}" fill="#b22234"/>`;body+=`<rect x="${fx}" y="${fy}" width="${w*.42}" height="${h*.54}" fill="#3c3b6e"/>`}
+ return `<g><line x1="${x}" y1="${y}" x2="${x}" y2="${fy}" stroke="#fff" stroke-width="3"/>${body}<rect x="${fx}" y="${fy}" width="${w}" height="${h}" fill="none" stroke="rgba(0,0,0,.35)"/><circle cx="${x}" cy="${y}" r="7" fill="#fff"/></g>`;
+};
+
+/* journeys */
 document.querySelectorAll('.journey').forEach(j=>{
- const m=MAPS[j.dataset.map];
- const svg=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="ghost" d="${m.route}"/><path class="route" d="${m.route}"/><circle class="pulse" cx="${m.o[0]}" cy="${m.o[1]}" r="10"/><circle class="pin-o" cx="${m.o[0]}" cy="${m.o[1]}" r="9"/><circle class="pin-d" cx="${m.d[0]}" cy="${m.d[1]}" r="9"/><circle class="plane" r="8" cx="${m.o[0]}" cy="${m.o[1]}"/><text class="maplabel" x="${m.o[0]<800?m.o[0]-24:m.o[0]+24}" y="${m.o[1]+56}" text-anchor="${m.o[0]<800?'start':'end'}">${j.dataset.map==='italy'?'Italy':'Japan'}</text><text class="maplabel d" x="${m.d[0]<800?m.d[0]-24:m.d[0]+24}" y="${m.d[1]+56}" text-anchor="${m.d[0]<800?'start':'end'}">Naperville</text></svg>`;
- j.querySelector('.mapbox').insertAdjacentHTML('beforeend',svg);
- const r=j.querySelector('.route'),L=r.getTotalLength();
- r.style.strokeDasharray=L;r.style.strokeDashoffset=L;
- j._route=r;j._len=L;j._plane=j.querySelector('.plane');
+ const r=ROUTES[j.dataset.map],o=r.o,d=r.d,left=o[0]<800;
+ const svg=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><clipPath id="c-${j.dataset.map}"><circle r="46" cx="0" cy="0"/></clipPath></defs>
+  <path class="ghost" d="${r.route}"/><path class="route" d="${r.route}"/>
+  ${flagSVG(j.dataset.flag,o[0],o[1])}
+  <g class="dest">${flagSVG('us',d[0],d[1])}</g>
+  <text class="mlabel" x="${o[0]}" y="${o[1]+50}" text-anchor="${left?'start':'end'}" dx="${left?-10:10}">${esc(j.dataset.from)}</text>
+  <text class="mlabel dest" x="${d[0]}" y="${d[1]+98}" text-anchor="middle">Naperville, Illinois</text>
+  <g class="avatar" transform="translate(${o[0]},${o[1]})"><circle r="52" fill="#f6d25a"/><image href="${j.dataset.face}" x="-46" y="-46" width="92" height="92" clip-path="url(#c-${j.dataset.map})" preserveAspectRatio="xMidYMid slice"/></g>
+ </svg>`;
+ j.querySelector('.map').insertAdjacentHTML('beforeend',svg);
+ const path=j.querySelector('.route');j._path=path;j._len=path.getTotalLength();j._av=j.querySelector('.avatar');
+ path.style.strokeDasharray=j._len;path.style.strokeDashoffset=j._len;
 });
 
-/* trio loops */
-const loops=[...document.querySelectorAll('.person')].map(el=>{
- const [f,a,b]=el.dataset.loop.split(',');const v=el.querySelector('video');const tin=+a,tout=+b;
- v.style.objectPosition='50% 30%';
- const st={el,v,load(){if(!v.src){v.src=`clips/${f}.mp4#t=${tin}`;v.preload='auto'}}};
- v.addEventListener('timeupdate',()=>{if(v.currentTime>=tout)v.currentTime=tin});
- return st;
-});
-const trioIO=new IntersectionObserver(es=>es.forEach(e=>{const st=loops.find(s=>s.el===e.target);if(e.isIntersecting){e.target.classList.add('in');st.load();st.v.play().catch(()=>{})}else st.v.pause()}),{threshold:.35});
-loops.forEach(s=>trioIO.observe(s.el));
-
-/* story scenes */
-const scenes=[...document.querySelectorAll('.scene')];
-const S=scenes.map(sec=>{
- const [file,a,b]=sec.dataset.bite.split(',');const tin=+a,tout=+b;
- const m=sec.querySelector('.media');
- m.innerHTML=`<video muted playsinline preload="none" poster="img/poster-${file}.jpg" style="object-position:${POS[sec.dataset.person]}" aria-label="Interview clip"></video><div class="cap"></div><div class="ctl"><button type="button" class="pp" aria-label="Play">Play</button><div class="bar"><i></i></div></div>`;
- const v=m.querySelector('video'),cap=m.querySelector('.cap'),bar=m.querySelector('.bar i'),pp=m.querySelector('.pp');
- const list=cues[file]||[];
- const st={sec,v,tin,tout,loaded:false,done:false};
- st.load=()=>{if(st.loaded)return;st.loaded=true;v.src=`clips/${file}.mp4#t=${tin}`;v.preload='auto';v.addEventListener('loadedmetadata',()=>{if(v.currentTime<tin-.2||v.currentTime>tout)v.currentTime=tin},{once:true})};
+/* players */
+document.querySelectorAll('.player').forEach(el=>{
+ const [file,a,b]=el.dataset.bite.split(',');const tin=+a,tout=+b;
+ el.innerHTML=`<video muted playsinline preload="none" poster="img/poster-${file}.jpg" style="object-position:${el.dataset.pos||'50% 30%'}" aria-label="Interview clip"></video><div class="cap"></div><div class="ctl"><button type="button" class="pp">Play</button><div class="bar"><i></i></div></div>`;
+ const v=el.querySelector('video'),cap=el.querySelector('.cap'),bar=el.querySelector('.bar i'),pp=el.querySelector('.pp'),list=cues[file]||[];
+ const st={el,v,tin,tout,loaded:false,done:false,sec:el.closest('.ps')};
+ st.load=()=>{if(st.loaded)return;st.loaded=true;v.src=`clips/${file}.mp4#t=${tin}`;v.preload='auto'};
  st.play=()=>{st.load();if(st.done||v.currentTime>=tout-.05||v.currentTime<tin-.3){v.currentTime=tin;st.done=false}v.muted=!sound;const pr=v.play();if(pr)pr.catch(()=>{v.muted=true;setSound(false);v.play().catch(()=>{})})};
  v.addEventListener('timeupdate',()=>{
   const t=v.currentTime;
   if(t>=tout){v.pause();st.done=true;pp.textContent='Replay'}
-  bar.style.width=Math.min(100,Math.max(0,(t-tin)/(tout-tin)*100))+'%';
+  bar.style.width=clamp((t-tin)/(tout-tin))*100+'%';
   const c=list.find(x=>t>=x[0]&&t<x[1]&&x[0]>=tin-.5&&x[0]<tout-.3),txt=c?c[2]:'';
   if(cap.dataset.t!==txt){cap.dataset.t=txt;cap.innerHTML=txt?`<span>${esc(txt)}</span>`:''}
  });
- v.addEventListener('play',()=>{pp.textContent='Pause';S.forEach(o=>{if(o.v!==v)o.v.pause()})});
+ v.addEventListener('play',()=>{pp.textContent='Pause';players.forEach(o=>{if(o.v!==v)o.v.pause()})});
  v.addEventListener('pause',()=>{if(!st.done)pp.textContent='Play'});
- const toggle=()=>{if(v.paused)st.play();else v.pause()};
+ const toggle=()=>{st.manual=true;if(v.paused)st.play();else v.pause()};
  pp.addEventListener('click',toggle);v.addEventListener('click',toggle);
- return st;
+ players.push(st);
 });
-const pre=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){S.find(s=>s.sec===e.target).load();pre.unobserve(e.target)}}),{rootMargin:'120% 0px 120% 0px'});
-scenes.forEach(s=>pre.observe(s));
-let current=null;
-const act=new IntersectionObserver(es=>es.forEach(e=>{
- const st=S.find(s=>s.sec===e.target);
- if(e.isIntersecting&&e.intersectionRatio>=.5){st.sec.classList.add('seen');if(current!==st){current&&current.v.pause();current=st;st.play()}}
- else if(current===st&&e.intersectionRatio<.25){st.v.pause();current=null}
-}),{threshold:[0,.25,.5,.8]});
-scenes.forEach(s=>act.observe(s));
 
-/* bridges */
-const brIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');brIO.unobserve(e.target)}}),{threshold:.6});
-document.querySelectorAll('.bridge').forEach(b=>brIO.observe(b));
+/* muted loops */
+const loops=[...document.querySelectorAll('video[data-loop]')].map(v=>{const [f,a,b]=v.dataset.loop.split(',');v.addEventListener('timeupdate',()=>{if(v.currentTime>=+b)v.currentTime=+a});return {v,src:`clips/${f}.mp4#t=${a}`,sec:v.closest('.ps')}});
 
-/* scroll-driven: openers, maps, finale, tracker */
-const pinned=[...document.querySelectorAll('.opener,.journey,.finale')];
-const staged=[...document.querySelectorAll('[data-stage]')];
-const track=document.getElementById('track'),order=['before','arrival','breakthrough','belonging','now'];
-let tick=false;
+/* scroll engine */
+const secs=[...document.querySelectorAll('.ps')];
+const prog=document.getElementById('prog');
+let tick=false,active=null;
 const upd=()=>{
  tick=false;const vh=innerHeight;
- pinned.forEach(o=>{
-  const r=o.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
-  const span=o.classList.contains('journey')?Math.max(1,r.height-vh):r.height;
-  const p=Math.min(1,Math.max(0,o.classList.contains('journey')?-r.top/span:(vh-r.top)/span));
-  o.style.setProperty('--p',p.toFixed(3));
-  if(o._route){const k=Math.min(1,Math.max(0,(p-.12)/.7));o._route.style.strokeDashoffset=o._len*(1-k);const pt=o._route.getPointAtLength(o._len*k);o._plane.setAttribute('cx',pt.x);o._plane.setAttribute('cy',pt.y);o.classList.toggle('arrived',k>.97)}
+ prog.style.width=clamp(scrollY/(document.documentElement.scrollHeight-vh))*100+'%';
+ let want=null;
+ secs.forEach(s=>{
+  const r=s.getBoundingClientRect();
+  if(r.bottom<-vh||r.top>vh*2.5)return;
+  const p=clamp(-r.top/Math.max(1,r.height-vh));
+  const fi=s.hasAttribute('data-first')?1:ease(clamp(p/.12)),fo=s.hasAttribute('data-last')?1:ease(clamp((1-p)/.12));
+  const o=(r.top>vh||r.bottom<0)?0:fi*fo;
+  s.style.setProperty('--p',p.toFixed(4));s.style.setProperty('--o',o.toFixed(4));
+  if(r.top<vh*2.5)s.querySelectorAll('.player').forEach(el=>players.find(x=>x.el===el).load());
+  if(s._path){const k=clamp((p-.1)/.34),e=ease(k);s._path.style.strokeDashoffset=s._len*(1-e);const pt=s._path.getPointAtLength(s._len*e);s._av.setAttribute('transform',`translate(${pt.x},${pt.y})`);s.classList.toggle('landed',k>=1)}
+  s.querySelectorAll('.ln').forEach(l=>l.classList.toggle('on',p>=+l.dataset.a&&p<+l.dataset.b));
+  s.querySelectorAll('.bq,.now li').forEach(l=>l.classList.toggle('on',p>=+l.dataset.a));
+  const bgs=s.querySelectorAll('.belong .bg');if(bgs.length){let c=0;bgs.forEach((b,i)=>{if(p>=+b.dataset.a)c=i});bgs.forEach((b,i)=>b.classList.toggle('on',i===c))}
+  const pl=s.querySelector('.player');
+  if(pl&&o>.85&&(!s._path||s.classList.contains('landed')))want=players.find(x=>x.el===pl);
+  s.querySelectorAll('video[data-loop]').forEach(v=>{const L=loops.find(x=>x.v===v);if(o>.5){if(!v.src)v.src=L.src;if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()});
  });
- track.classList.toggle('show',scrollY>vh*.8);
- let cur=null;for(const s of staged){const r=s.getBoundingClientRect();if(r.top<vh*.5)cur=s}
- const stage=cur?cur.dataset.stage:'before';let person=null;
- for(const s of document.querySelectorAll('[data-person]')){const r=s.getBoundingClientRect();if(r.top<vh*.5&&r.bottom>vh*.3)person=s.dataset.person}
- const si=order.indexOf(stage);
- track.querySelectorAll('[data-s]').forEach((el,i)=>{el.classList.toggle('on',i===si);el.classList.toggle('done',i<si)});
- track.querySelectorAll('[data-p]').forEach(el=>el.classList.toggle('on',el.dataset.p===person));
+ if(want!==active){if(active)active.v.pause();active=want;if(want&&!want.done)want.play()}
 };
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
 addEventListener('resize',upd);upd();
 
-document.getElementById('start').addEventListener('click',()=>{setSound(true);document.getElementById('story').scrollIntoView({behavior:'smooth'})});
-document.getElementById('silent').addEventListener('click',()=>{setSound(false);document.getElementById('story').scrollIntoView({behavior:'smooth'})});
-sndBtn.addEventListener('click',()=>{setSound(!sound);if(current&&sound){current.v.muted=false;if(current.v.paused&&!current.done)current.play()}});
+const toStory=()=>{const s=document.getElementById('story');scrollTo({top:s.offsetTop+innerHeight*.3,behavior:'smooth'})};
+document.getElementById('start').addEventListener('click',()=>{setSound(true);toStory()});
+document.getElementById('silent').addEventListener('click',()=>{setSound(false);toStory()});
+sndBtn.addEventListener('click',()=>{setSound(!sound);if(active&&sound){active.v.muted=false;if(active.v.paused&&!active.done)active.play()}});
 }
 </script>
 </body>
