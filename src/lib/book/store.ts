@@ -127,10 +127,17 @@ export async function getBlackouts(): Promise<Blackout[]> {
   return (data ?? []) as Blackout[];
 }
 
-export async function addBlackout(start_date: string, end_date: string, reason: string | null) {
-  const { error } = await db()
-    .from('book_blackouts')
-    .insert({ start_date, end_date: end_date || start_date, reason });
+export async function addBlackout(
+  start_date: string,
+  end_date: string,
+  reason: string | null,
+  weekdays: number[] | null = null
+) {
+  const row: Record<string, unknown> = { start_date, end_date: end_date || start_date, reason };
+  // Solo mandamos la columna cuando hay días marcados: así un bloqueo normal
+  // sigue funcionando aunque la migración de `weekdays` no se haya aplicado.
+  if (weekdays && weekdays.length) row.weekdays = weekdays;
+  const { error } = await db().from('book_blackouts').insert(row);
   if (error) throw error;
 }
 

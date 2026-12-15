@@ -108,10 +108,12 @@ function expandBlackouts(blackouts: Blackout[]): Set<string> {
   for (const b of blackouts) {
     if (!b.start_date) continue;
     const end = b.end_date || b.start_date;
+    // Sin días marcados, el bloqueo cubre todo el rango (comportamiento original).
+    const onlyDays = Array.isArray(b.weekdays) && b.weekdays.length ? new Set(b.weekdays) : null;
     let cursor = b.start_date;
     let guard = 0;
     while (compareKeys(cursor, end) <= 0 && guard++ < 800) {
-      set.add(cursor);
+      if (!onlyDays || onlyDays.has(weekdayOfKey(cursor))) set.add(cursor);
       cursor = addDaysToKey(cursor, 1);
     }
   }

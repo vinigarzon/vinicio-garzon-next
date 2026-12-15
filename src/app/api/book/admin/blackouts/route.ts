@@ -19,7 +19,19 @@ export async function POST(req: NextRequest) {
     }
     // Rango al revés: lo normalizamos en vez de rechazarlo.
     if (end < start) [start, end] = [end, start];
-    await addBlackout(start, end, String(body.reason ?? '').slice(0, 200) || null);
+    // Días de la semana opcionales (0 = domingo … 6 = sábado), sin duplicados.
+    const weekdays: number[] = Array.isArray(body.weekdays)
+      ? Array.from(new Set((body.weekdays as unknown[]).map((v) => Number(v))))
+          .filter((d) => Number.isInteger(d) && d >= 0 && d <= 6)
+          .sort((a, b) => a - b)
+      : [];
+    // Marcar los 7 días equivale a no filtrar: lo guardamos como bloqueo normal.
+    await addBlackout(
+      start,
+      end,
+      String(body.reason ?? '').slice(0, 200) || null,
+      weekdays.length > 0 && weekdays.length < 7 ? weekdays : null
+    );
     return NextResponse.json({ ok: true, blackouts: await getBlackouts() });
   } catch (e) {
     console.error('[book] blackouts POST', e);

@@ -19,6 +19,16 @@ interface Block {
 }
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+/** "Tue, Thu" para un bloqueo con días marcados; '' si aplica a todo el rango. */
+function weekdaysLabel(weekdays?: number[] | null): string {
+  if (!Array.isArray(weekdays) || weekdays.length === 0 || weekdays.length >= 7) return '';
+  // Orden lunes→domingo para leerlo como una semana.
+  return [1, 2, 3, 4, 5, 6, 0]
+    .filter((d) => weekdays.includes(d))
+    .map((d) => WEEKDAYS[d].slice(0, 3))
+    .join(', ');
+}
 const ORDER = [1, 2, 3, 4, 5, 6, 0]; // lunes primero
 
 export default function AdminClient() {
@@ -36,7 +46,12 @@ export default function AdminClient() {
   // Estado editable
   const [draft, setDraft] = useState<BookSettings | null>(null);
   const [week, setWeek] = useState<Record<number, Block[]>>({});
-  const [newBlackout, setNewBlackout] = useState({ start_date: '', end_date: '', reason: '' });
+  const [newBlackout, setNewBlackout] = useState<{
+    start_date: string;
+    end_date: string;
+    reason: string;
+    weekdays: number[];
+  }>({ start_date: '', end_date: '', reason: '', weekdays: [] });
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -155,13 +170,18 @@ export default function AdminClient() {
     const res = await fetch('/api/book/admin/blackouts', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ start_date, end_date, reason: newBlackout.reason }),
+      body: JSON.stringify({ start_date, end_date, reason: newBlackout.reason, weekdays: newBlackout.weekdays }),
     });
     if (res.ok) {
       const d = await res.json();
       setConfig((c) => (c ? { ...c, blackouts: d.blackouts } : c));
-      setNewBlackout({ start_date: '', end_date: '', reason: '' });
-      flash(start_date === end_date ? `Bloqueado ${start_date}` : `Bloqueado ${start_date} → ${end_date}`);
+      const days = weekdaysLabel(newBlackout.weekdays);
+      setNewBlackout({ start_date: '', end_date: '', reason: '', weekdays: [] });
+      flash(
+        start_date === end_date
+          ? `Bloqueado ${start_date}`
+          : `Bloqueado ${start_date} → ${end_date}${days ? ` (solo ${days})` : ''}`
+      );
     } else {
       const err = await res.json().catch(() => ({}));
       flash(err.error === 'invalid' ? 'Fechas inválidas: revisa inicio y fin' : 'No se pudo guardar el bloqueo');
@@ -449,6 +469,35 @@ export default function AdminClient() {
                       Agregar
                     </button>
                   </div>
+                  <div className="flex flex-wrap items-center gap-2 mb-5">
+                    <span className="text-xs uppercase tracking-[0.18em] text-text-dim mr-2">
+                      Solo estos días <span className="normal-case tracking-normal">(opcional: sin marcar = todo el rango)</span>
+                    </span>
+                    {[1, 2, 3, 4, 5, 6, 0].map((wd) => {
+                      const on = newBlackout.weekdays.includes(wd);
+                      return (
+                        <button
+                          key={wd}
+                          type="button"
+                          aria-pressed={on}
+                          onClick={() =>
+                            setNewBlackout((nb) => ({
+                              ...nb,
+                              weekdays: on ? nb.weekdays.filter((d) => d !== wd) : [...nb.weekdays, wd].sort(),
+                            }))
+                          }
+                          className={
+                            'px-3 py-1.5 rounded-full text-xs border transition ' +
+                            (on
+                              ? 'bg-accent text-primary border-accent font-semibold'
+                              : 'bg-primary-light text-text-dim border-border hover:text-text')
+                          }
+                        >
+                          {WEEKDAYS[wd].slice(0, 3)}
+                        </button>
+                      );
+                    })}
+                  </div>
                   {config.blackouts.length === 0 ? (
                     <p className="text-text-dim text-sm">Ninguna fecha bloqueada.</p>
                   ) : (
@@ -461,6 +510,9 @@ export default function AdminClient() {
                           <span className="text-text">
                             {b.start_date}
                             {b.end_date !== b.start_date ? ` → ${b.end_date}` : ''}
+                            {weekdaysLabel(b.weekdays) ? (
+                              <span className="text-accent"> · solo {weekdaysLabel(b.weekdays)}</span>
+                            ) : null}
                             {b.reason ? <span className="text-text-dim"> · {b.reason}</span> : null}
                           </span>
                           <button

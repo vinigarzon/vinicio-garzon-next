@@ -41,6 +41,12 @@ export interface Blackout {
   start_date: string; // YYYY-MM-DD (hora del host)
   end_date: string; // inclusive
   reason: string | null;
+  /**
+   * Días de la semana a los que aplica el bloqueo dentro del rango (0 = domingo,
+   * como `Date.getDay()`). `null` o vacío = todos los días del rango.
+   * Permite "del 11 de enero al 8 de mayo, solo martes y jueves".
+   */
+  weekdays?: number[] | null;
 }
 
 export type BookingStatus = 'confirmed' | 'cancelled';

@@ -128,6 +128,39 @@ r = computeSlots({
 });
 check('Fecha bloqueada no ofrece nada', r['2026-03-09'], undefined);
 
+// --- 9b. Bloqueo por días de la semana dentro de un rango.
+// Enero–mayo 2027, solo martes (2) y jueves (4). Regla: lunes 9–11 → el lunes sigue abierto.
+const tueThu = { id: 'b2', start_date: '2027-01-11', end_date: '2027-05-08', reason: 'clases', weekdays: [2, 4] };
+const rulesAllWeek = [1, 2, 3, 4, 5].map((wd) => ({ id: 'r' + wd, weekday: wd, start_min: 540, end_min: 600, active: true }));
+r = computeSlots({
+  ...base, rules: rulesAllWeek, blackouts: [tueThu],
+  guestTz: 'America/Chicago', fromKey: '2027-01-11', toKey: '2027-01-15', now: new Date('2027-01-01T00:00:00Z'),
+});
+check('Bloqueo mar/jue: lunes 11 ene abierto', (r['2027-01-11'] ?? []).length, 2);
+check('Bloqueo mar/jue: martes 12 ene cerrado', r['2027-01-12'], undefined);
+check('Bloqueo mar/jue: miércoles 13 ene abierto', (r['2027-01-13'] ?? []).length, 2);
+check('Bloqueo mar/jue: jueves 14 ene cerrado', r['2027-01-14'], undefined);
+check('Bloqueo mar/jue: viernes 15 ene abierto', (r['2027-01-15'] ?? []).length, 2);
+r = computeSlots({
+  ...base, rules: rulesAllWeek, blackouts: [tueThu],
+  guestTz: 'America/Chicago', fromKey: '2027-05-04', toKey: '2027-05-13', now: new Date('2027-01-01T00:00:00Z'),
+});
+check('Bloqueo mar/jue: jueves 6 may (dentro) cerrado', r['2027-05-06'], undefined);
+check('Bloqueo mar/jue: martes 11 may (fuera del rango) abierto', (r['2027-05-11'] ?? []).length, 2);
+check('Bloqueo mar/jue: jueves 13 may (fuera del rango) abierto', (r['2027-05-13'] ?? []).length, 2);
+// Invitado en Madrid: la clave del día cambia pero el bloqueo se evalúa en días del host.
+r = computeSlots({
+  ...base, rules: rulesAllWeek, blackouts: [tueThu],
+  guestTz: 'Europe/Madrid', fromKey: '2027-01-12', toKey: '2027-01-12', now: new Date('2027-01-01T00:00:00Z'),
+});
+check('Bloqueo mar/jue visto desde Madrid: martes cerrado', r['2027-01-12'], undefined);
+// weekdays vacío o null = bloqueo clásico de todo el rango.
+r = computeSlots({
+  ...base, rules: rulesAllWeek, blackouts: [{ ...tueThu, weekdays: null }],
+  guestTz: 'America/Chicago', fromKey: '2027-01-11', toKey: '2027-01-11', now: new Date('2027-01-01T00:00:00Z'),
+});
+check('weekdays null bloquea todo el rango (compatibilidad)', r['2027-01-11'], undefined);
+
 // --- 10. Tope diario alcanzado
 r = computeSlots({
   ...base,

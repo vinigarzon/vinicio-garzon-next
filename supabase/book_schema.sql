@@ -63,9 +63,14 @@ create table if not exists public.book_blackouts (
   start_date date not null,
   end_date   date not null,
   reason     text,
+  -- Días de la semana a los que aplica dentro del rango (0 = domingo … 6 = sábado).
+  -- NULL = todos los días. Permite "del 11 de enero al 8 de mayo, solo martes y jueves".
+  weekdays   smallint[],
   created_at timestamptz not null default now(),
   check (end_date >= start_date)
 );
+-- Migración para bases creadas antes de esta columna (idempotente):
+alter table public.book_blackouts add column if not exists weekdays smallint[];
 
 -- ---------------------------------------------------------------- reservas
 create table if not exists public.book_bookings (
