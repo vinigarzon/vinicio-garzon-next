@@ -60,7 +60,22 @@ const nextConfig = {
 
   // /hcb -> public/hcb/index.html (rutas relativas de css/js/img intactas).
   async redirects() {
+    // Posts del WordPress anterior: vivían en la raíz (/slug/) y Google aún los
+    // tiene registrados. 301 a su URL actual en /blog para no perder enlaces.
+    const legacyPosts = [
+      'loyalty-without-apps-or-banks-the-latin-american-model-that-works-where-big-brands-fail',
+      'unlocking-business-opportunities-in-latin-america-through-gamification-in-2025',
+      'harnessing-data-driven-insights-the-evolution-of-loyalty-programs-in-latin-america-by-2025',
+      'never-stop-embracing-failure-and-fueling-success',
+    ];
+    const legacy = legacyPosts.flatMap((slug) => [
+      { source: `/${slug}`, destination: `/blog/${slug}`, permanent: true },
+      { source: `/${slug}/feed`, destination: `/blog/${slug}`, permanent: true },
+    ]);
+
     return [
+      ...legacy,
+      { source: '/feed', destination: '/blog', permanent: true },
       { source: '/hcb', destination: '/hcb/index.html', permanent: false },
       { source: '/pumpkin', destination: '/pumpkin/index.html', permanent: false },
       { source: '/student-voices', destination: '/student-voices/index.html', permanent: false },
