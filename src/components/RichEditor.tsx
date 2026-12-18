@@ -60,9 +60,8 @@ export default function RichEditor({ content, onChange }: { content: string; onC
         if (!file) return;
         const fd = new FormData();
         fd.append('file', file);
-        const KEY = process.env.NEXT_PUBLIC_ADMIN_SECRET_KEY || 'vg-admin-2025';
         try {
-          const res = await fetch('/api/blog/upload', { method: 'POST', headers: { 'x-admin-key': KEY }, body: fd });
+          const res = await fetch('/api/blog/upload', { method: 'POST', body: fd });
           const data = await res.json();
           if (data.url) ed?.chain().focus().setImage({ src: data.url }).run();
           else alert('Upload failed: ' + (data.error || 'unknown'));

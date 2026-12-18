@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isBlogAdmin } from '@/lib/admin-auth';
 import { savePost, generateId, calcReadTime, BlogPost } from '@/lib/blog-store';
 import staticData from '@/data/blog.json';
 
-const ok = (req: NextRequest) => req.headers.get('x-admin-key') === (process.env.ADMIN_SECRET_KEY || 'vg-admin-2025');
+const ok = (req: NextRequest) => isBlogAdmin(req);
 
 export async function POST(req: NextRequest) {
   if (!ok(req)) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });

@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isBlogAdmin } from '@/lib/admin-auth';
 import { revalidatePath } from 'next/cache';
 import { getAllPosts, getPublishedPosts, savePost, generateId, generateSlug, calcReadTime, BlogPost } from '@/lib/blog-store';
 import { sanitizeContent } from '@/lib/sanitize-html';
 
-const ok = (req: NextRequest) => req.headers.get('x-admin-key') === (process.env.ADMIN_SECRET_KEY || 'vg-admin-2025');
+const ok = (req: NextRequest) => isBlogAdmin(req);
 
 export async function GET(req: NextRequest) {
   const all = new URL(req.url).searchParams.get('all') === 'true';

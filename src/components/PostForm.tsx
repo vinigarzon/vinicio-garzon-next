@@ -5,7 +5,6 @@ import dynamic from 'next/dynamic';
 
 const RichEditor = dynamic(() => import('@/components/RichEditor'), { ssr: false, loading: () => <div className="h-96 bg-[#111] border border-[#333] rounded-xl animate-pulse"/> });
 
-const KEY = process.env.NEXT_PUBLIC_ADMIN_SECRET_KEY || 'vg-admin-2025';
 const CATS = ['Loyalty Programs','Gamification','Data Analytics','Leadership','Analysis','E-Learning','Digital Transformation','Sport Management','Business Development','General'];
 
 function makeSlug(t: string) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s-]/g,'').trim().replace(/\s+/g,'-'); }
@@ -41,7 +40,7 @@ export default function PostForm({ init, editing }: { init?: any; editing?: bool
     try {
       const body = { ...f, tags: f.tags.split(',').map((t:string)=>t.trim()).filter(Boolean), status: statusOverride||f.status, seoDescription: f.seoDesc, ...(init?.id && { id: init.id }), ...(init?.createdAt && { createdAt: init.createdAt }) };
       const url = editing && init?.id ? `/api/blog/${init.id}` : '/api/blog';
-      const res = await fetch(url, { method: editing?'PUT':'POST', headers: { 'Content-Type':'application/json','x-admin-key':KEY }, body: JSON.stringify(body) });
+      const res = await fetch(url, { method: editing?'PUT':'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify(body) });
       if (!res.ok) throw new Error();
       setMsg('✓ Saved!');
       setTimeout(() => router.push('/admin'), 700);
@@ -125,7 +124,6 @@ export default function PostForm({ init, editing }: { init?: any; editing?: bool
                       fd.append('file', file);
                       const res = await fetch('/api/blog/upload', {
                         method: 'POST',
-                        headers: { 'x-admin-key': KEY },
                         body: fd,
                       });
                       const data = await res.json();

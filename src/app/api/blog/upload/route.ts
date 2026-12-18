@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isBlogAdmin } from '@/lib/admin-auth';
 import { getStore } from '@netlify/blobs';
 
-const ok = (req: NextRequest) =>
-  req.headers.get('x-admin-key') === (process.env.ADMIN_SECRET_KEY || 'vg-admin-2025');
+const ok = (req: NextRequest) => isBlogAdmin(req);
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;

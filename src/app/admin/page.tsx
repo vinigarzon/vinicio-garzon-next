@@ -2,7 +2,6 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
-const KEY = process.env.NEXT_PUBLIC_ADMIN_SECRET_KEY || 'vg-admin-2025';
 const ST: Record<string, string> = {
   published: 'bg-green-900/40 text-green-400 border-green-800',
   draft: 'bg-gray-800 text-gray-400 border-gray-700',
@@ -18,7 +17,7 @@ export default function AdminDashboard() {
 
   const load = async () => {
     setLoading(true);
-    const r = await fetch('/api/blog?all=true', { headers: { 'x-admin-key': KEY } });
+    const r = await fetch('/api/blog?all=true');
     const d = await r.json();
     setPosts(d.posts || []);
     setLoading(false);
@@ -29,26 +28,26 @@ export default function AdminDashboard() {
   const remove = async (id: string, title: string) => {
     if (!confirm(`Delete "${title}"?`)) return;
     setDel(id);
-    await fetch(`/api/blog/${id}`, { method: 'DELETE', headers: { 'x-admin-key': KEY } });
+    await fetch(`/api/blog/${id}`, { method: 'DELETE' });
     await load();
     setDel(null);
   };
 
   const toggle = async (p: any) => {
     const status = p.status === 'published' ? 'draft' : 'published';
-    await fetch(`/api/blog/${p.id}`, { method: 'PUT', headers: { 'x-admin-key': KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) });
+    await fetch(`/api/blog/${p.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) });
     load();
   };
 
   const seed = async () => {
-    const r = await fetch('/api/blog/seed', { method: 'POST', headers: { 'x-admin-key': KEY } });
+    const r = await fetch('/api/blog/seed', { method: 'POST' });
     const d = await r.json();
     if (d.seeded) { alert(`Migrated: ${d.seeded.length} posts`); load(); }
     else alert('Error: ' + d.error);
   };
 
   const sanitize = async () => {
-    const r = await fetch('/api/blog/sanitize', { method: 'POST', headers: { 'x-admin-key': KEY } });
+    const r = await fetch('/api/blog/sanitize', { method: 'POST' });
     const d = await r.json();
     if (d.results) {
       const cleaned = d.results.filter((x: any) => x.cleaned).map((x: any) => x.slug);
@@ -59,7 +58,7 @@ export default function AdminDashboard() {
 
   const fixImages = async () => {
     if (!confirm('This will rewrite all old WordPress image URLs in posts to local paths. Continue?')) return;
-    const r = await fetch('/api/blog/fix-images', { method: 'POST', headers: { 'x-admin-key': KEY } });
+    const r = await fetch('/api/blog/fix-images', { method: 'POST' });
     const d = await r.json();
     if (d.success) {
       const fixed = d.results.filter((x: any) => !x.skipped).map((x: any) => x.slug);
@@ -71,7 +70,7 @@ export default function AdminDashboard() {
   };
 
   const diagnoseImages = async () => {
-    const r = await fetch('/api/blog/fix-images', { method: 'GET', headers: { 'x-admin-key': KEY } });
+    const r = await fetch('/api/blog/fix-images', { method: 'GET' });
     const d = await r.json();
     if (d.diagnosis) {
       let report = `📊 Diagnosis (${d.totalPosts} posts):\n\n`;

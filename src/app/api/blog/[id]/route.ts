@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isBlogAdmin } from '@/lib/admin-auth';
 import { revalidatePath } from 'next/cache';
 import { getPostById, savePost, deletePost, calcReadTime } from '@/lib/blog-store';
 import { sanitizeContent } from '@/lib/sanitize-html';
 
-const ok = (req: NextRequest) => req.headers.get('x-admin-key') === (process.env.ADMIN_SECRET_KEY || 'vg-admin-2025');
+const ok = (req: NextRequest) => isBlogAdmin(req);
 
 const revalidate = (slug?: string) => {
   try {

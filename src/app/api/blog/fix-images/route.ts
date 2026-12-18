@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isBlogAdmin } from '@/lib/admin-auth';
 import { revalidatePath } from 'next/cache';
 
 export const runtime = 'nodejs';
@@ -49,9 +50,7 @@ function fixContentHtml(html: string): string {
 }
 
 export async function GET(req: NextRequest) {
-  // Verify admin key
-  const adminKey = req.headers.get('x-admin-key') || req.nextUrl.searchParams.get('key');
-  if (adminKey !== process.env.ADMIN_SECRET_KEY && adminKey !== 'vg-admin-2025') {
+  if (!isBlogAdmin(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
@@ -95,9 +94,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  // Verify admin key
-  const adminKey = req.headers.get('x-admin-key');
-  if (adminKey !== process.env.ADMIN_SECRET_KEY && adminKey !== 'vg-admin-2025') {
+  if (!isBlogAdmin(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
