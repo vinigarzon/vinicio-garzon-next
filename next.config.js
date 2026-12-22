@@ -55,6 +55,11 @@ const nextConfig = {
         source: '/student-voices/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
       },
+      // Novena de Navidad en familia (día 7), presentación estática en public/novena. Solo por link directo.
+      {
+        source: '/novena/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
+      },
     ];
   },
 
@@ -79,6 +84,7 @@ const nextConfig = {
       { source: '/hcb', destination: '/hcb/index.html', permanent: false },
       { source: '/pumpkin', destination: '/pumpkin/index.html', permanent: false },
       { source: '/student-voices', destination: '/student-voices/index.html', permanent: false },
+      { source: '/novena', destination: '/novena/index.html', permanent: false },
     ];
   },
 };

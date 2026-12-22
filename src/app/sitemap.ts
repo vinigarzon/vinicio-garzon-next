@@ -8,7 +8,7 @@ import { SITE_URL } from '@/lib/site';
 export const dynamic = 'force-dynamic';
 
 // Fuera a propósito: /admin, /book (privado, noindex) y las páginas estáticas
-// de clase o campañas en public/ (hcb, pumpkin, student-voices), todas noindex.
+// de clase o campañas en public/ (hcb, pumpkin, student-voices, novena), todas noindex.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let published: Awaited<ReturnType<typeof getPublishedPosts>> = [];
   try {
