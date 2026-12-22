@@ -358,7 +358,7 @@ void main(){
     if(suave>.5)c=mix(a,c,smoothstep(0.,1.,p));
     else{vec2 q=(v-est)*vec2(asp,1.);float d=length(q)/length(vec2(max(est.x,1.-est.x)*asp,max(est.y,1.-est.y)));
       float e=p*1.42-d-fbm(v*vec2(asp,1.)*5.+t*.1)*.2;float m=smoothstep(0.,.2,e);
-      float b=m*(1.-m)*4.;c=mix(a,c,m)+vec3(1.,.68,.27)*b*(.55+.5*n(v*vec2(asp,1.)*70.+t))*.85;
+      float b=m*(1.-m)*4.;c=mix(a,c,m)+vec3(1.,.68,.27)*b*(.55+.6*fbm(v*vec2(asp,1.)*15.+t*.5))*.85;
       c+=vec3(1.,.8,.45)*exp(-d*5.)*sin(p*3.1416)*.55;}}
   vec2 o=v-.5;c*=1.-dot(o,o)*.75;c+=(h(v*913.+fract(t))-.5)*.028;
   gl_FragColor=vec4(c*luz,1.);}`;
