@@ -19,3 +19,10 @@
 # de registrarse en silencio si algún día cambia el default.
 [functions]
   directory = "netlify/functions"
+
+# Lo que está en public/ lo sirve la CDN de Netlify sin pasar por Next, así que
+# las cabeceras de next.config.js no le llegan: la de la novena se declara aquí.
+[[headers]]
+  for = "/novena/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"

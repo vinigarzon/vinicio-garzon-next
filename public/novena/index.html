@@ -9,7 +9,7 @@
 <meta name="googlebot" content="noindex, nofollow">
 <meta property="og:title" content="El camino hacia Belén">
 <meta property="og:description" content="Novena de Navidad, día 7. La fe, la familia y la esperanza.">
-<meta property="og:image" content="https://www.viniciogarzon.com/novena/img/og.jpg">
+<meta property="og:image" content="https://viniciogarzon.com/novena/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a1030">
 <link rel="icon" href="img/estrella.svg" type="image/svg+xml">
@@ -45,6 +45,8 @@ h1 span{display:block}
 .dia{font-size:clamp(18px,1.5vw,26px);line-height:1.4;margin:.25em 0 1.7em;color:rgba(255,243,214,.85)}
 .grande{border:0;border-radius:4px;background:var(--oro);color:#1b1405;font:700 clamp(20px,1.6vw,28px)/1 Alegreya,serif;padding:.85em 1.35em;transition:background .2s}
 .grande:hover{background:#f6d07c}
+.botones{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.botones .sobrio{font-size:clamp(17px,1.3vw,24px)}
 .nota{font-size:clamp(16px,1.15vw,20px);line-height:1.4;margin-top:1em;color:rgba(255,243,214,.8)}
 
 /* pan de oro: portada y títulos */
@@ -75,10 +77,11 @@ h1 span{display:block}
 .mensaje #sombra{height:100vh;background:linear-gradient(0deg,transparent,rgba(5,8,26,.55) 30%,rgba(5,8,26,.55) 70%,transparent)}
 
 /* villancicos */
-#canto{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:7vh 16px 0;opacity:0;pointer-events:none;transition:opacity 1s}
-#canto.va{opacity:1;pointer-events:auto}
-.marco{position:relative;width:min(94vw,calc(57vh*1.7778));aspect-ratio:16/9;background:#05081a;border-radius:3px;box-shadow:0 0 0 2px var(--oro),0 0 0 11px rgba(10,16,48,.92),0 0 0 13px rgba(232,183,82,.55);animation:resplandor 5s ease-in-out infinite alternate}
-@keyframes resplandor{from{filter:drop-shadow(0 0 24px rgba(232,183,82,.25))}to{filter:drop-shadow(0 0 60px rgba(232,183,82,.6))}}
+#canto{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:7vh 16px 0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1s,visibility 1s}
+#canto.va{opacity:1;visibility:visible;pointer-events:auto}
+.marco{position:relative;width:min(94vw,calc(57vh*1.7778));aspect-ratio:16/9;background:#05081a;border-radius:3px;box-shadow:0 0 0 2px var(--oro),0 0 0 11px rgba(10,16,48,.92),0 0 0 13px rgba(232,183,82,.55)}
+.marco::before{content:"";position:absolute;inset:-13px;z-index:-1;border-radius:4px;box-shadow:0 0 70px 6px rgba(232,183,82,.6);animation:resplandor 4s ease-in-out infinite alternate}
+@keyframes resplandor{from{opacity:.35}to{opacity:1}}
 .marco iframe,.marco>div{position:absolute;inset:0;width:100%;height:100%;border:0}
 .bajo{position:absolute;right:max(4vw,16px);bottom:calc(var(--pie) + 2.5vh);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end;font-size:clamp(18px,1.4vw,26px)}
 #aviso{background:rgba(10,16,48,.88);padding:.55em .9em;border-radius:4px}
@@ -87,8 +90,8 @@ h1 span{display:block}
 .sobrio:hover{background:var(--oro);color:#1b1405}
 
 /* cierre */
-#cierre{position:fixed;left:0;right:0;bottom:calc(var(--pie) + 3vh);display:grid;justify-items:center;gap:.4em;text-align:center;opacity:0;transition:opacity 1.6s;pointer-events:none;padding:0 20px}
-#cierre.va{opacity:1;pointer-events:auto}
+#cierre{position:fixed;left:0;right:0;bottom:calc(var(--pie) + 3vh);display:grid;justify-items:center;gap:.4em;text-align:center;opacity:0;visibility:hidden;transition:opacity 1.6s,visibility 1.6s;pointer-events:none;padding:0 20px}
+#cierre.va{opacity:1;visibility:visible;pointer-events:auto}
 #cierre h2{text-wrap:balance;font:700 clamp(38px,4.7vw,92px)/1 Almendra,serif;padding-bottom:.08em}
 #cierre p{font:italic 500 clamp(19px,1.7vw,32px)/1.2 Alegreya,serif;margin-bottom:.3em}
 
@@ -133,7 +136,7 @@ h1 span{display:block}
 }
 @media (max-width:700px){.parada{width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none}.parada::before{inset:7px;border-width:1.5px}}
 @media (max-height:480px) and (orientation:landscape){.marco{width:calc(66vh*1.7778)}#canto{padding-top:16px}h1{font-size:15vh}.fe{margin-top:.4em}.dia{margin-bottom:.8em}.nota{display:none}}
-@media (prefers-reduced-motion:reduce){.oro,.marco,#viajeros .pata{animation:none}.linea i{filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.oro,.marco::before,#viajeros .pata{animation:none}.linea i{filter:none;transform:none}}
 </style>
 </head>
 <body>
@@ -147,7 +150,7 @@ h1 span{display:block}
     <h1 class="oro"><span>El camino</span><span>hacia Belén</span></h1>
     <p class="fe">La fe, la familia y la esperanza</p>
     <p class="dia">Novena de Navidad, día 7</p>
-    <button class="grande" id="comenzar">Comenzar la novena</button>
+    <div class="botones"><button class="grande" id="comenzar">Comenzar la novena</button><button class="sobrio" id="retomar" hidden></button></div>
     <p class="nota" id="nota">Con sonido. Se puede pausar en cualquier momento.</p>
   </section>
 
@@ -283,7 +286,7 @@ const PLANOS={
   reconstruir:{img:'reconstruir',z:[1.18,1.05],c:[.5,.5],v:[.2,.75],e:[.74,.35],w:[.42,.61,.6,.9],a:{mar:.6}},
   casa:{img:'casa',z:[1.05,1.14],c:[.5,.45],v:[.46,.54],e:[.5,.15],a:{mar:.7}}
 };
-const MUSICA={oracion:['musica-oracion',.95],camino:['musica-camino',1],amanecer:['musica-amanecer',.9]};
+const MUSICA={oracion:['musica-oracion',1.25],camino:['musica-camino',1.35],amanecer:['musica-amanecer',1.15]};
 
 /* ───────── Utilidades ───────── */
 const $=id=>document.getElementById(id), B=document.body, calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -454,8 +457,8 @@ function cantar(c,i=0){
   apiYT().then(()=>{if(mio!==ytIntento)return;
     if(yt){try{yt.destroy()}catch(e){}}const d=document.querySelector('.marco');d.innerHTML='<div id="yt"></div>';
     yt=new YT.Player('yt',{videoId:C.ids[i],width:'100%',height:'100%',playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3,hl:'es',origin:location.origin},
-      events:{onReady:e=>{if(mio!==ytIntento)return;if(S.mudo)e.target.mute();e.target.playVideo()},
-        onStateChange:e=>{if(mio!==ytIntento)return;if(e.data===1)avisar('');if(e.data===0)avanzar()},
+      events:{onReady:e=>{if(mio!==ytIntento)return;e.target.setVolume(80);if(S.mudo)e.target.mute();e.target.playVideo()},
+        onStateChange:e=>{if(mio!==ytIntento)return;if(e.data===1){avisar('');try{e.target.unloadModule('captions')}catch(x){}}if(e.data===0)avanzar()},
         onError:()=>{if(mio!==ytIntento)return;if(i+1<C.ids.length)cantar(c,i+1);else avisar('El video no se puede ver aquí. '+enlace)}}});
   });
   clearTimeout(ytVigia);ytVigia=setTimeout(()=>{if(mio!==ytIntento)return;let e=-9;try{e=yt.getPlayerState()}catch(x){}if(e===-9||e===undefined)avisar('El video tarda en cargar. '+enlace);else if(e!==1&&e!==3)avisar('Toca el video para empezar a cantar')},6000);
@@ -538,7 +541,8 @@ function comenzar(desde){
   posV=0;ir(desde||0);
 }
 const marca=()=>{const k=PASOS.findIndex(p=>MOMENTOS[p.m].id===location.hash.slice(1));return k>0?k:0};
-$('comenzar').onclick=()=>comenzar(marca());
+$('comenzar').onclick=()=>comenzar(0);
+$('retomar').onclick=()=>comenzar(marca());
 $('otra').onclick=()=>{posV=0;ir(0)};
 $('seguir').onclick=avanzar;$('atras').onclick=volver;$('adelante').onclick=avanzar;$('pausa').onclick=()=>pausar(!pausado);
 $('ritmo').onclick=e=>{ritmo=(ritmo+1)%3;e.currentTarget.textContent=RITMOS[ritmo][0];const f=tp/dur;calcular();if(paso.k==='linea'||paso.k==='titulo')tp=f*dur;trazar()};
@@ -546,6 +550,7 @@ $('sonido').onclick=e=>{S.mudo=!S.mudo;if(S.ctx)S.sal.gain.linearRampToValueAtTi
 const pant=()=>{const d=document,e=d.documentElement;(d.fullscreenElement||d.webkitFullscreenElement)?(d.exitFullscreen||d.webkitExitFullscreen).call(d):(e.requestFullscreen||e.webkitRequestFullscreen||(()=>{})).call(e)};
 $('pantalla').onclick=pant;
 addEventListener('pointermove',()=>i>=0&&manos());
+addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail)b.blur()}); // con ratón no se queda el foco: la barra espaciadora siempre pausa
 cine.parentNode.addEventListener('click',e=>{if(i>=0&&!e.target.closest('button,a'))manos()});
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const b=e.target.closest&&e.target.closest('button,a');
   if(i<0)return;
@@ -561,7 +566,7 @@ function medidas(){W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,1.5
 addEventListener('resize',medidas);
 
 medidas();sembrar();calcular();
-{const m=Math.round((PASOS.reduce((a,p,k)=>a+(p.k==='canto'?155:duraciones[k]),0))/60);$('nota').textContent=`Con sonido. Dura unos ${m} minutos y se puede pausar en cualquier momento.`;if(marca())$('comenzar').textContent='Continuar la novena'}
+{const m=Math.round((PASOS.reduce((a,p,k)=>a+(p.k==='canto'?155:duraciones[k]),0))/60);$('nota').textContent=`Con sonido. Dura unos ${({9:'nueve',10:'diez',11:'once',12:'doce',13:'trece',14:'catorce'})[m]||m} minutos y se puede pausar en cualquier momento.`;if(marca()){$('retomar').textContent=`Seguir en «${MOMENTOS[PASOS[marca()].m].nombre}»`;$('retomar').hidden=false}}
 ponerPlano('portada',true);preparar('costa');requestAnimationFrame(cuadro);
 window.novena={ir,PASOS,pausar,comenzar,medir,estado:()=>({i,tp,dur,plano:paso&&paso.plano,k:paso&&paso.k}),S,capas,MED};
 </script>
