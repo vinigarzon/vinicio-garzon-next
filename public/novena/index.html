@@ -97,7 +97,7 @@ h1 span{display:block}
 .sobrio:hover{background:var(--oro);color:#1b1405}
 
 /* encendamos una luz */
-#vigilia{position:fixed;left:0;right:0;top:48vh;display:flex;gap:12px;justify-content:center;padding:0 16px;opacity:0;visibility:hidden;transition:opacity 1s,visibility 1s}
+#vigilia{position:fixed;left:0;right:0;top:25vh;display:flex;gap:12px;justify-content:center;padding:0 16px;opacity:0;visibility:hidden;transition:opacity 1s,visibility 1s}
 #vigilia.va,#terminar.va{opacity:1;visibility:visible}
 #nombre{font:500 clamp(20px,1.6vw,30px)/1 Alegreya,serif;color:var(--cera);background:rgba(10,16,48,.72);border:1.5px solid var(--oro);border-radius:4px;padding:.7em .9em;width:min(15em,46vw);min-width:0}
 #nombre::placeholder{color:rgba(255,243,214,.72)}
@@ -107,10 +107,10 @@ h1 span{display:block}
 #nombres{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 #nombres b{position:absolute;left:0;top:0;font:600 clamp(17px,1.75vw,34px)/1.1 Alegreya,serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity 1.2s;text-shadow:0 1px 5px #04061a,0 0 16px #04061a}
 #nombres b.v{opacity:1}
-.preguntas.cielo #texto{bottom:auto;top:17vh;height:28vh;align-items:center}
+.preguntas.cielo #texto{bottom:auto;top:6vh;height:17vh;align-items:center}
 .preguntas #camino,.preguntas #sombra{opacity:0!important;pointer-events:none}
 .preguntas #texto>*{align-self:center}
-.preguntas.cielo .linea{font-size:clamp(32px,4vw,82px);max-width:19em}
+.preguntas.cielo .linea{font-size:clamp(32px,min(4.6vw,9vh),92px);max-width:19em}
 
 /* cierre */
 #cierre{position:fixed;left:0;right:0;bottom:calc(var(--pie) + .8vh);display:grid;justify-items:center;gap:.4em;text-align:center;opacity:0;visibility:hidden;transition:opacity 1.6s,visibility 1.6s;pointer-events:none;padding:0 20px}
@@ -155,7 +155,7 @@ h1 span{display:block}
   #portada{justify-content:flex-end;padding-bottom:9vh}
   #portada::before{background:linear-gradient(0deg,rgba(6,10,32,.97) 8%,rgba(6,10,32,.8) 48%,transparent 78%)}
   h1{font-size:clamp(58px,17.5vw,140px)}
-  .preguntas.cielo #texto{top:11vh;height:34vh}.preguntas.cielo .linea{font-size:clamp(32px,9vw,64px)}
+  #vigilia{top:27vh}.preguntas.cielo #texto{top:11vh;height:14vh}.preguntas.cielo .linea{font-size:clamp(32px,9vw,64px)}
   #nombre{flex:1 1 0;width:auto}#encender{padding:.85em 1em}
   .linea{font-size:clamp(27px,7.3vw,54px)}
   .titulo h2,#cierre h2{font-size:clamp(46px,13vw,104px)}
@@ -193,7 +193,7 @@ h1 span{display:block}
   <div id="nombres" aria-live="polite"></div>
   <form id="vigilia" aria-label="Encendamos una luz" autocomplete="off">
     <input id="nombre" type="text" maxlength="24" placeholder="Nombre" aria-label="Nombre de quien enciende la vela" autocapitalize="words" autocomplete="off" spellcheck="false" enterkeyhint="done">
-    <button class="grande" id="encender">Encender vela</button>
+    <button class="grande" id="encender">Encender una luz</button>
   </form>
   <button class="sobrio" id="terminar">Terminar</button>
 
@@ -243,8 +243,8 @@ const CANTOS={
   navidad:{id:'N8NcQzMQN_U',nombre:'Feliz Navidad',desde:0,hasta:140,baja:6,lado:'der',
     planos:[[0,'fiesta'],[25,'pastores'],[39,'reconstruir'],[55,'abrazo'],[71,'fiestaCerca'],[91,'velasCerca'],[104,'camino'],[117,'fiesta']]}
 };
-// Actividad de cierre: una pregunta por persona; al responder, enciende una vela.
-const PREGUNTAS=['¿Por quién quieres encender esta luz?','¿Qué abrazo agradeces esta noche?','¿A quién extrañas y te gustaría nombrar?','¿Qué te ayudó a levantarte cuando el camino se volvió difícil?','¿Quién fue un refugio para ti este año?','¿Qué le dirías hoy a una familia de la Costa?','¿Qué puedes compartir antes de Nochebuena?','¿A quién le puedes hacer espacio en tu mesa?'];
+// Actividad de cierre: cada persona completa la frase en voz alta y enciende una luz con su nombre.
+const FRASE='Enciendo esta luz por…';
 const T=(t,s,d)=>({k:'titulo',t,s,d}), L=(t,c)=>({k:'linea',t,c}), AMEN={k:'linea',t:'Amén.',c:'amen'};
 const MOMENTOS=[
  {id:'dedicatoria',nombre:'Dedicatoria',guion:[
@@ -307,7 +307,7 @@ const MOMENTOS=[
   ['cielo','amanecer',{...L('un consuelo para quienes han perdido a un ser querido'),f:'corazon'}],
   ['cielo','amanecer',{...L('y una luz de esperanza para quienes sienten que lo han perdido todo».'),f:'estrella',mas:2.5}]]},
  {id:'encendamos',nombre:'Encendamos una luz',guion:[
-  ['vigilia','oracion',T('Encendamos una luz','Uno por uno, respondan en voz alta y enciendan su vela',6.5)],
+  ['vigilia','oracion',T('Encendamos una luz','Cada uno dice lo que lleva en el corazón y enciende su luz',6.5)],
   ['vigilia','oracion',{k:'velas'}],
   ['final','amanecer',{k:'fin'}]]}
 ];
@@ -478,10 +478,11 @@ function polvo(dt,t){
   if(V.length)velas(dt,t);
   px.globalAlpha=1;
 }
-function acomodar(){ // filas centradas: la primera adelante, las demás detrás
-  const max=W<700?3:W<1100?6:8,filas=Math.ceil(V.length/max),cab=Math.max(1,Math.ceil(V.length/filas)),S=Math.min(H,W*.95),rot=pinza(W*.0175,17,34)*1.25;
-  V.forEach((c,k)=>{const f=k/cab|0,en=Math.min(cab,V.length-f*cab),paso=W*.92/Math.max(en,W<700?2:4),h=S*(filas>2?.085:.115)*(1-Math.min(f,3)*.07);
-    c.X=W/2+(k%cab-(en-1)/2)*paso;c.Y=H-H*.025-rot-f*(S*(filas>2?.085:.115)+rot+S*.035);c.H=h;c.L=paso*.96;c.f0=f})}
+function acomodar(){ // filas centradas, la primera adelante; se encogen para caber siempre debajo del campo del nombre
+  const n=V.length,max=W<700?(n>12?4:3):W<1100?(n>14?8:7):n>18?10:9,filas=Math.ceil(n/max),cab=Math.max(1,Math.ceil(n/filas)),rot=pinza(W*.0175,17,34)*1.25,piso=H*.975,
+    libre=piso-$('vigilia').getBoundingClientRect().bottom-H*.02,alto=Math.min(Math.min(H,W*.95)*.2+rot,libre/filas),h=Math.max(16,(alto-rot-H*.006)/1.5);
+  V.forEach((c,k)=>{const f=k/cab|0,en=Math.min(cab,n-f*cab),paso=W*.92/Math.max(en,W<700?2:4);
+    c.X=W/2+(k%cab-(en-1)/2)*paso;c.Y=piso-rot-f*alto;c.H=h;c.L=paso*.96})}
 function velas(dt,t){
   acomodar();const s=Math.min(1,dt*3.2);
   for(let k=V.length-1;k>=0;k--){const c=V[k];c.t+=dt;if(c.x===undefined){c.x=c.X;c.y=c.Y;c.h=c.H}else{c.x+=(c.X-c.x)*s;c.y+=(c.Y-c.y)*s;c.h+=(c.H-c.h)*s}
@@ -495,9 +496,8 @@ function encender(){
   const c=$('nombre'),q=c.value.trim();if(!paso||paso.k!=='velas'||V.length>=40)return;
   if(!q){c.placeholder='Escribe el nombre';c.focus();return}
   const n=document.createElement('b');n.textContent=q;$('nombres').append(n);requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('v')));
-  V.push({n,t:0,f:V.length*2.4+1,al:1,sube:0});c.value='';c.placeholder='Nombre';c.focus();toque('toque',.9);preguntar(V.length)}
+  V.push({n,t:0,f:V.length*2.4+1,al:1,sube:0});c.value='';c.placeholder='Nombre';c.focus();toque('toque',.9)}
 function apagarVelas(){V.length=0;sueltas=false;$('nombres').textContent=''}
-function preguntar(n){linea({k:'linea',t:PREGUNTAS[n%PREGUNTAS.length]})}
 function ponerFigura(f){if(figura===f)return;figura=f;figT=0;if(FIG[f])for(const g of G)if(g.al<.02&&!g.libre){g.x=W/2+(Math.random()-.5)*W*.5;g.y=H*.3+(Math.random()-.5)*H*.4}}
 
 /* ───────── Sonido ───────── */
@@ -566,7 +566,7 @@ function ir(j){
   if(paso.k==='titulo'){toque('estrella',.8,.35);const d=document.createElement('div');d.className='titulo';d.innerHTML='<h2 class="oro"></h2>';d.firstChild.textContent=paso.t;if(paso.s){const s=document.createElement('p');s.textContent=paso.s;d.append(s)}mostrar(d)}
   if(paso.k==='linea'){linea(paso);if(paso.c==='amen')toque('toque',1,.5)}
   if(paso.k==='canto')cantar(paso.c);
-  if(paso.k==='velas'){apagarVelas();preguntar(0);if(matchMedia('(hover:hover)').matches)setTimeout(()=>$('nombre').focus(),900)}else{if(V.length)sueltas=true;$('nombre').blur()}
+  if(paso.k==='velas'){apagarVelas();linea({k:'linea',t:FRASE});if(matchMedia('(hover:hover)').matches)setTimeout(()=>$('nombre').focus(),900)}else{if(V.length)sueltas=true;$('nombre').blur()}
   $('vigilia').classList.toggle('va',paso.k==='velas');$('terminar').classList.toggle('va',paso.k==='velas');B.classList.toggle('preguntas',paso.k==='velas');B.classList.toggle('fin',paso.k==='fin');
   if(paso.k==='fin'){toque('campanas',.8,.8);setTimeout(()=>{if(paso.k==='fin'){$('cierre').classList.add('va')}},1800)}
   for(let k=j+1,v=0;k<PASOS.length&&v<2;k++)if(PASOS[k].plano!==PASOS[k-1].plano){preparar(PASOS[k].plano);v++}
